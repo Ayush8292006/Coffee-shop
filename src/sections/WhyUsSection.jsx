@@ -31,9 +31,9 @@ export default function WhyUsSection() {
           scrollTrigger: {
             trigger: outerRef.current,
             start: 'top top',
-            end: () => `+=${getScrollDistance() + 220}`,
+            end: () => `+=${getScrollDistance() + 200}`,
             pin: true,
-            scrub: 0.85,
+            scrub: 0.75,
             invalidateOnRefresh: true,
             anticipatePin: 1,
             onUpdate: (self) => {
@@ -55,67 +55,67 @@ export default function WhyUsSection() {
   return (
     <section
       ref={outerRef}
-      className="relative overflow-hidden border-t border-brass/30 bg-milk py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-16"
+      className="relative overflow-hidden bg-sand py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-16"
     >
       {/* Section Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12 lg:pb-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="editorial-label block">02 — Why Coffeeshop Company</span>
+            <span className="modern-eyebrow block">02 — Why Coffeeshop Company</span>
             <SplitHeading
               as="h2"
-              className="editorial-h2 mt-3 text-[clamp(2.2rem,4.4vw,3.9rem)] text-espresso"
+              className="modern-h2 mt-3 text-[clamp(2.1rem,4.2vw,3.6rem)] text-espresso"
               lines={[
                 <>
-                  Three pillars of a <em className="editorial-italic">lasting</em> house.
+                  Built for guests, engineered for{' '}
+                  <span className="accent-italic text-roast">partners.</span>
                 </>,
               ]}
             />
           </div>
-          <p className="hidden text-[11px] font-semibold uppercase tracking-[0.2em] text-brass lg:block">
-            Scroll to explore panels →
+          <p className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-ink/50 lg:block">
+            Scroll horizontally →
           </p>
         </div>
 
-        {/* Desktop horizontal scroll progress bar */}
-        <div className="mt-6 hidden h-[1.5px] w-full bg-brass/20 lg:block">
+        {/* Modern Progress Track */}
+        <div className="mt-6 hidden h-[2px] w-full overflow-hidden rounded-full bg-espresso/10 lg:block">
           <div
             ref={progressRef}
-            className="h-full w-full origin-left scale-x-0 bg-brass will-change-transform"
+            className="h-full w-full origin-left scale-x-0 rounded-full bg-brass will-change-transform"
           />
         </div>
       </div>
 
-      {/* Horizontal Track on Desktop / Vertical Stack on Mobile */}
+      {/* Horizontal Cards on Desktop / Clean Stack on Mobile */}
       <div
         ref={trackRef}
-        className="flex flex-col gap-8 px-5 sm:px-8 lg:w-max lg:flex-row lg:gap-10 lg:px-12"
+        className="flex flex-col gap-6 px-5 sm:px-8 lg:w-max lg:flex-row lg:gap-8 lg:px-12"
       >
         {WHY_US_PANELS.map((panel) => (
           <article
             key={panel.number}
-            className="grid w-full items-center gap-8 rounded-[6px] border border-brass/30 bg-crema p-6 shadow-card sm:p-9 lg:w-[74vw] lg:max-w-[1020px] lg:flex-shrink-0 lg:grid-cols-12 lg:gap-10 lg:p-11"
+            className="grid w-full items-center gap-7 rounded-2xl border border-espresso/8 bg-white p-6 shadow-elevated sm:p-9 lg:w-[72vw] lg:max-w-[980px] lg:flex-shrink-0 lg:grid-cols-12 lg:gap-10 lg:p-10"
           >
             <div className="lg:col-span-6">
-              <div className="flex items-baseline justify-between border-b border-brass/30 pb-4">
-                <span className="font-serif text-4xl font-normal text-brass sm:text-5xl">
-                  {panel.number}
-                  <span className="ml-1.5 font-sans text-xs font-medium text-ink/40">/ 03</span>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center rounded-full bg-sand px-3.5 py-1 text-xs font-semibold tracking-[0.12em] text-espresso">
+                  {panel.number} / 03
                 </span>
-                <span className="editorial-label">{panel.tag}</span>
+                <span className="modern-eyebrow">{panel.tag}</span>
               </div>
 
-              <h3 className="editorial-h2 mt-6 text-[clamp(1.9rem,3.3vw,3.1rem)] text-espresso">
+              <h3 className="modern-h2 mt-6 text-[clamp(1.85rem,3vw,2.9rem)] text-espresso">
                 {panel.title}
               </h3>
 
-              <p className="mt-5 max-w-md text-[15.5px] leading-[1.75] text-ink/80">
+              <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink/70">
                 {panel.description}
               </p>
 
               <Link
                 to={panel.link.to}
-                className="editorial-link mt-7 text-xs font-semibold uppercase tracking-[0.18em] text-espresso hover:text-berry"
+                className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-espresso/15 bg-crema px-5 py-2.5 text-xs font-semibold text-espresso transition-all duration-300 hover:border-espresso hover:bg-espresso hover:text-white"
               >
                 <span>{panel.link.label}</span>
                 <span aria-hidden="true">→</span>
@@ -126,13 +126,12 @@ export default function WhyUsSection() {
               <ClipRevealImage
                 src={panel.image}
                 alt={panel.alt}
-                className="aspect-[16/11] rounded-[4px] border border-brass/25 lg:aspect-[4/3]"
+                className="aspect-[16/11] rounded-xl lg:aspect-[4/3]"
               />
             </div>
           </article>
         ))}
 
-        {/* Small breathing spacer at end of horizontal track on desktop */}
         <div className="hidden w-[6vw] flex-shrink-0 lg:block" aria-hidden="true" />
       </div>
     </section>

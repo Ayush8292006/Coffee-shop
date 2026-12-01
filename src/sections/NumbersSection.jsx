@@ -23,11 +23,11 @@ export default function NumbersSection() {
 
         gsap.to(obj, {
           val: target,
-          duration: 1.4,
+          duration: 1.35,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 88%',
+            start: 'top 90%',
             once: true,
           },
           onUpdate: () => {
@@ -43,74 +43,72 @@ export default function NumbersSection() {
   return (
     <section ref={sectionRef} className="bg-crema py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <span className="editorial-label block">{WORLDWIDE_NETWORK.label}</span>
+        <div className="max-w-3xl">
+          <span className="modern-eyebrow block">{WORLDWIDE_NETWORK.label}</span>
+          <SplitHeading
+            as="h2"
+            className="modern-h2 mt-3 text-[clamp(2.2rem,4.6vw,4rem)] text-espresso"
+            lines={[
+              <>
+                Rooted in Vienna, poured{' '}
+                <span className="accent-italic text-brass">across borders.</span>
+              </>,
+            ]}
+          />
+        </div>
 
-        <SplitHeading
-          as="h2"
-          className="editorial-h2 mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.6rem)] text-espresso"
-          lines={[
-            <>
-              Rooted in Vienna, poured{' '}
-              <em className="editorial-italic">across borders.</em>
-            </>,
-          ]}
-        />
-
-        {/* 4 Giant Serif Counters separated by thin brass vertical lines */}
-        <div className="mt-14 grid grid-cols-2 border-y border-brass/35 lg:grid-cols-4">
-          {WORLDWIDE_NETWORK.stats.map((stat, idx) => (
+        {/* Modern 4-Card KPI Bento Row */}
+        <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          {WORLDWIDE_NETWORK.stats.map((stat) => (
             <div
               key={stat.label}
-              className={[
-                'px-4 py-8 sm:px-7 sm:py-12',
-                idx % 2 === 1 ? 'border-l border-brass/35' : '',
-                idx >= 2 ? 'border-t border-brass/35 lg:border-t-0 lg:border-l' : '',
-              ].join(' ')}
+              className="rounded-2xl border border-espresso/8 bg-white p-6 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-8"
             >
               <p
                 data-counter={stat.value}
                 data-suffix={stat.suffix}
-                className="font-serif text-[clamp(2.8rem,5.5vw,5.2rem)] font-light leading-none tracking-[-0.03em] text-espresso"
+                className="font-sans text-[clamp(2.5rem,4.8vw,4.4rem)] font-semibold leading-none tracking-[-0.04em] text-espresso tabular-nums"
               >
                 {stat.value.toLocaleString('en-IN')}
                 {stat.suffix}
               </p>
-              <p className="editorial-label mt-4">{stat.label}</p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-brass">
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
 
-        {/* Asymmetric Copy + Woman & Plants Photograph */}
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Modern Feature Card Row */}
+        <div className="mt-10 grid items-center gap-8 rounded-2xl border border-espresso/8 bg-white p-5 shadow-soft sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
           <div className="lg:col-span-6">
             <ClipRevealImage
               src={WORLDWIDE_NETWORK.image.src}
               alt={WORLDWIDE_NETWORK.image.alt}
-              className="aspect-[16/11] rounded-[6px] border border-brass/25"
+              className="aspect-[16/11] rounded-xl"
             />
           </div>
 
           <div className="lg:col-span-6">
-            <span className="editorial-label block">Bean to Cup Stewardship</span>
-            <div className="brass-rule my-5 w-16" />
-            <p className="font-serif text-xl font-light leading-relaxed text-espresso sm:text-2xl">
+            <span className="modern-eyebrow block">Bean to Cup Stewardship</span>
+            <p className="mt-4 text-lg font-medium leading-relaxed text-espresso sm:text-xl">
               {WORLDWIDE_NETWORK.copy}
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-6 border-t border-brass/25 pt-6 text-xs text-ink/70">
-              <div>
-                <p className="font-medium uppercase tracking-[0.14em] text-espresso">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl bg-crema p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
                   Ethical Sourcing
                 </p>
-                <p className="mt-1.5 leading-relaxed">
-                  Direct attention from highland farms to our roastery in Austria.
+                <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                  Direct attention from farm level to our in-house roastery in Austria.
                 </p>
               </div>
-              <div>
-                <p className="font-medium uppercase tracking-[0.14em] text-espresso">
+              <div className="rounded-xl bg-crema p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
                   Trained Baristas
                 </p>
-                <p className="mt-1.5 leading-relaxed">
-                  Precision machinery paired with human craft at every bar.
+                <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                  Cutting-edge brewing technology paired with human precision in every cup.
                 </p>
               </div>
             </div>

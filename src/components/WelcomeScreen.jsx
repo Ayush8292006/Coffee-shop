@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const STORAGE_KEY = 'csc_india_welcome_seen_v2';
+const STORAGE_KEY = 'csc_india_welcome_seen_v3';
 
 export default function WelcomeScreen({ onComplete }) {
   const prefersReduced = useReducedMotion();
@@ -14,6 +14,7 @@ export default function WelcomeScreen({ onComplete }) {
       return false;
     }
   });
+  const [percent, setPercent] = useState(0);
 
   const overlayRef = useRef(null);
   const contentRef = useRef(null);
@@ -45,8 +46,8 @@ export default function WelcomeScreen({ onComplete }) {
 
     tl.to(contentRef.current, {
       opacity: 0,
-      y: -18,
-      duration: 0.42,
+      y: -24,
+      duration: 0.4,
       ease: 'power3.in',
     }).to(
       overlayRef.current,
@@ -55,7 +56,7 @@ export default function WelcomeScreen({ onComplete }) {
         duration: 0.85,
         ease: 'expo.inOut',
       },
-      '-=0.14'
+      '-=0.15'
     );
   }, [prefersReduced, onComplete]);
 
@@ -69,26 +70,37 @@ export default function WelcomeScreen({ onComplete }) {
     document.body.style.overflow = 'hidden';
 
     if (prefersReduced) {
-      const quickTimer = setTimeout(dismiss, 900);
+      setPercent(100);
+      const t = setTimeout(dismiss, 800);
       return () => {
-        clearTimeout(quickTimer);
+        clearTimeout(t);
         document.body.style.overflow = prevOverflow;
       };
     }
 
+    const counterObj = { val: 0 };
+
     const ctx = gsap.context(() => {
-      const introItems = contentRef.current?.querySelectorAll('[data-welcome-item]');
+      const items = contentRef.current?.querySelectorAll('[data-welcome-item]');
       gsap.fromTo(
-        introItems,
-        { opacity: 0, y: 20 },
+        items,
+        { opacity: 0, y: 24 },
         {
           opacity: 1,
           y: 0,
           duration: 0.85,
-          stagger: 0.11,
+          stagger: 0.1,
           ease: 'power3.out',
         }
       );
+
+      gsap.to(counterObj, {
+        val: 100,
+        duration: 2.35,
+        delay: 0.2,
+        ease: 'power2.inOut',
+        onUpdate: () => setPercent(Math.round(counterObj.val)),
+      });
 
       gsap.fromTo(
         progressRef.current,
@@ -96,7 +108,7 @@ export default function WelcomeScreen({ onComplete }) {
         {
           scaleX: 1,
           duration: 2.35,
-          delay: 0.25,
+          delay: 0.2,
           ease: 'power2.inOut',
           onComplete: dismiss,
         }
@@ -125,82 +137,86 @@ export default function WelcomeScreen({ onComplete }) {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Coffeeshop Company India"
-      className="fixed inset-0 z-[130] flex items-center justify-center overflow-hidden bg-espresso px-6 text-crema"
+      className="fixed inset-0 z-[130] flex flex-col justify-between overflow-hidden bg-espresso p-6 text-white sm:p-10 lg:p-14"
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
     >
-      {/* Ambient Vienna Coffeehouse Texture */}
+      {/* Atmospheric subtle hero photography backdrop */}
       <img
-        src="/images/unsplash-vienna-cafe.webp"
+        src="/images/hero-carousel3.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-15"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/75 to-espresso/95"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/80 to-espresso"
       />
 
-      {/* Architectural Brass Frame */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-[4px] border border-brass/30 sm:inset-8"
-      />
+      {/* Top Bar */}
+      <div className="relative z-10 flex items-center justify-between">
+        <img
+          src="/images/logo.png"
+          alt="Coffeeshop Company"
+          className="h-8 w-auto object-contain sm:h-10"
+        />
+        <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-brass">
+          Vienna · India
+        </span>
+      </div>
 
+      {/* Center Welcome Statement */}
       <div
         ref={contentRef}
-        className="relative z-10 flex w-full max-w-2xl flex-col items-center text-center"
+        className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center"
       >
-        <div data-welcome-item>
-          <img
-            src="/images/logo.png"
-            alt="Coffeeshop Company"
-            className="h-11 w-auto object-contain sm:h-14"
-          />
-        </div>
-
-        <div
+        <span
           data-welcome-item
-          className="mt-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-brass"
+          className="modern-eyebrow mb-5 inline-flex items-center gap-2.5"
         >
-          <span className="h-[1px] w-7 bg-brass/60" aria-hidden="true" />
-          <span>Welcome · Vienna to India</span>
-          <span className="h-[1px] w-7 bg-brass/60" aria-hidden="true" />
-        </div>
+          <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+          Welcome to Coffeeshop Company® India
+        </span>
 
         <h1
           data-welcome-item
-          className="editorial-display mt-6 text-[clamp(2.2rem,5.2vw,4.3rem)] text-crema"
+          className="modern-display text-[clamp(2.5rem,6.5vw,5.4rem)] text-white"
         >
-          Welcome to your daily{' '}
-          <em className="editorial-italic text-brass">ME</em> moment.
+          Your daily{' '}
+          <span className="accent-italic text-brass">ME</span> moment starts here.
         </h1>
 
         <p
           data-welcome-item
-          className="mt-4 max-w-md text-sm leading-relaxed text-crema/70 sm:text-base"
+          className="mt-5 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base"
         >
-          UNESCO-recognized Viennese coffeehouse culture, handcrafted recipes, and hospitality crafted with precision.
+          Handcrafted Viennese coffee recipes, self-roasted highland Arabica, and turnkey hospitality across India.
         </p>
 
-        {/* Smooth Brass Fill Line */}
-        <div data-welcome-item className="mt-9 w-56 sm:w-64">
-          <div className="h-[1px] w-full overflow-hidden bg-crema/15">
-            <div
-              ref={progressRef}
-              className="h-full w-full origin-left scale-x-0 bg-brass"
-            />
-          </div>
-        </div>
-
-        <div data-welcome-item className="mt-8">
+        <div data-welcome-item className="mt-9">
           <button
             type="button"
             onClick={dismiss}
-            className="inline-flex items-center gap-2.5 rounded-[4px] border border-brass/55 bg-transparent px-6 py-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-crema transition-colors duration-300 hover:border-brass hover:bg-brass hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+            className="inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso transition-all duration-300 hover:bg-brass hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
           >
-            <span>Enter Coffeeshop</span>
+            <span>Enter Experience</span>
             <span aria-hidden="true">→</span>
           </button>
+        </div>
+      </div>
+
+      {/* Bottom Progress Bar + Tabular Counter */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <div className="mb-3 flex items-center justify-between text-xs font-medium tracking-[0.16em] text-white/55">
+          <span className="uppercase">Est. Vienna · Since Two Decades</span>
+          <span className="tabular-nums text-brass">
+            {String(percent).padStart(2, '0')}%
+          </span>
+        </div>
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+          <div
+            ref={progressRef}
+            className="h-full w-full origin-left scale-x-0 rounded-full bg-brass"
+          />
         </div>
       </div>
     </div>

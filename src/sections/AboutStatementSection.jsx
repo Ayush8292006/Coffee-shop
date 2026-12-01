@@ -22,9 +22,8 @@ export default function AboutStatementSection() {
       const wordSpans = wordsWrapRef.current?.querySelectorAll('[data-scrub-word]');
       if (!wordSpans?.length) return;
 
-      // Desktop: pinned scroll section with scrubbed word-by-word ink fill
       mm.add('(min-width: 1024px)', () => {
-        gsap.set(wordSpans, { opacity: 0.16 });
+        gsap.set(wordSpans, { opacity: 0.18 });
         gsap.to(wordSpans, {
           opacity: 1,
           stagger: 0.08,
@@ -32,25 +31,24 @@ export default function AboutStatementSection() {
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top top',
-            end: '+=115%',
+            end: '+=105%',
             pin: true,
-            scrub: 0.6,
+            scrub: 0.55,
             anticipatePin: 1,
           },
         });
       });
 
-      // Mobile / Tablet: smooth unpinned reveal without pinning lock
       mm.add('(max-width: 1023px)', () => {
         gsap.set(wordSpans, { opacity: 0.25 });
         gsap.to(wordSpans, {
           opacity: 1,
-          stagger: 0.03,
-          duration: 0.6,
+          stagger: 0.025,
+          duration: 0.55,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: wordsWrapRef.current,
-            start: 'top 80%',
+            start: 'top 82%',
             once: true,
           },
         });
@@ -66,17 +64,19 @@ export default function AboutStatementSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[auto] items-center bg-crema py-24 sm:py-28 lg:min-h-screen lg:py-24"
+      className="relative flex items-center bg-crema py-24 sm:py-28 lg:min-h-screen lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
-        {/* Left Scrubbed Statement */}
+      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
+        {/* Left Scrubbed Modern Statement */}
         <div className="lg:col-span-7">
-          <span className="editorial-label block">{ABOUT_STATEMENT_CONTENT.label}</span>
-          <div className="brass-rule my-6 w-20" />
+          <span className="modern-eyebrow inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+            {ABOUT_STATEMENT_CONTENT.label}
+          </span>
 
           <p
             ref={wordsWrapRef}
-            className="font-serif text-[clamp(1.85rem,3.6vw,3.55rem)] font-light leading-[1.16] tracking-[-0.02em] text-espresso"
+            className="modern-h2 mt-6 text-[clamp(1.85rem,3.4vw,3.3rem)] leading-[1.2] text-espresso"
           >
             {words.map((word, idx) => {
               const clean = word.replace(/[^a-zA-Z]/g, '').toLowerCase();
@@ -86,8 +86,8 @@ export default function AboutStatementSection() {
                   key={`${word}-${idx}`}
                   data-scrub-word
                   className={[
-                    'inline-block mr-[0.26em]',
-                    isYou ? 'editorial-italic text-berry' : '',
+                    'mr-[0.26em] inline-block',
+                    isYou ? 'accent-italic text-brass text-[1.12em]' : '',
                   ].join(' ')}
                 >
                   {word}
@@ -96,22 +96,24 @@ export default function AboutStatementSection() {
             })}
           </p>
 
-          <p className="mt-8 max-w-md text-sm leading-relaxed text-ink/70">
+          <p className="mt-8 max-w-lg text-sm leading-relaxed text-ink/65 sm:text-base">
             {ABOUT_STATEMENT_CONTENT.caption}
           </p>
         </div>
 
-        {/* Right Editorial Image */}
+        {/* Right Modern Framed Photo Card */}
         <div className="lg:col-span-5">
-          <div className="relative">
+          <div className="relative overflow-hidden rounded-2xl bg-white p-3 shadow-elevated">
             <ClipRevealImage
               src={ABOUT_STATEMENT_CONTENT.image.src}
               alt={ABOUT_STATEMENT_CONTENT.image.alt}
-              className="aspect-[5/4] rounded-[6px] border border-brass/25 lg:aspect-[4/5]"
+              className="aspect-[4/4] rounded-xl lg:aspect-[4/5]"
             />
-            <div className="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-brass">
+            <div className="flex items-center justify-between px-2 pt-3 pb-1 text-xs font-medium text-ink/65">
               <span>Vienna Coffeehouse Ritual</span>
-              <span>ME Moment</span>
+              <span className="font-semibold uppercase tracking-[0.16em] text-brass">
+                ME Moment
+              </span>
             </div>
           </div>
         </div>

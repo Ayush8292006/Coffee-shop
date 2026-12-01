@@ -20,101 +20,98 @@ export default function StoryDetailPage() {
   const nextStory = STORIES[(storyIndex + 1) % STORIES.length];
 
   return (
-    <main className="bg-crema pb-24 pt-32 sm:pb-32 sm:pt-36">
+    <main className="bg-crema pb-24 pt-28 sm:pb-32 sm:pt-36">
       <article className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Back link + Metadata */}
         <div className="mx-auto max-w-4xl">
           <Link
             to="/stories"
-            className="editorial-link text-xs uppercase tracking-[0.18em] text-brass hover:text-espresso"
+            className="inline-flex items-center gap-2 rounded-full border border-espresso/15 bg-white px-4 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-espresso hover:text-white"
           >
             <span aria-hidden="true">←</span>
             <span>Back to all stories</span>
           </Link>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.2em] text-brass">
-            <span>{story.issue}</span>
-            <span className="h-[1px] w-6 bg-brass/50" />
-            <span>{story.date}</span>
-            <span className="h-[1px] w-6 bg-brass/50" />
-            <span>{story.readTime}</span>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-sand px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-espresso">
+              {story.issue}
+            </span>
+            <span className="text-xs font-medium text-ink/55">{story.date}</span>
+            <span className="text-ink/30">·</span>
+            <span className="text-xs font-medium text-ink/55">{story.readTime}</span>
           </div>
 
           <SplitHeading
             as="h1"
             immediate
             delay={0.08}
-            className="editorial-h2 mt-5 text-[clamp(2.4rem,5.4vw,4.8rem)] text-espresso"
+            className="modern-h2 mt-5 text-[clamp(2.2rem,5vw,4.4rem)] text-espresso"
             lines={[story.title]}
           />
 
-          <p className="mt-6 max-w-2xl font-serif text-xl font-light italic leading-relaxed text-ink/80 sm:text-2xl">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70 sm:text-xl">
             {story.excerpt}
           </p>
         </div>
 
         {/* Hero Photograph */}
-        <div className="mx-auto mt-12 max-w-5xl">
+        <div className="mx-auto mt-10 max-w-5xl rounded-3xl bg-white p-3 shadow-elevated">
           <ClipRevealImage
             src={story.image}
             alt={story.alt}
             priority
-            className="aspect-[16/9] rounded-[6px] border border-brass/25"
+            className="aspect-[16/9] rounded-2xl"
           />
         </div>
 
         {/* Long-form Reading Column (max-width 680px) */}
         <div className="mx-auto mt-14 max-w-[680px]">
-          <p className="drop-cap text-lg leading-[1.85] text-ink/90">
+          <p className="drop-cap text-[17.5px] leading-[1.85] text-ink/85">
             {story.body[0]}
           </p>
 
           {story.body[1] && (
-            <p className="mt-7 text-lg leading-[1.85] text-ink/85">
+            <p className="mt-6 text-[17.5px] leading-[1.85] text-ink/80">
               {story.body[1]}
             </p>
           )}
 
-          {/* Editorial Pull Quote */}
-          <blockquote className="my-12 border-y border-brass/35 py-8 text-center">
-            <p className="font-serif text-2xl font-light italic leading-relaxed text-espresso sm:text-3xl">
+          {/* Modern Pull Quote Card */}
+          <blockquote className="my-10 rounded-2xl border border-brass/30 bg-white p-7 text-center shadow-soft sm:p-10">
+            <p className="font-serif text-2xl italic leading-relaxed text-espresso sm:text-3xl">
               “{story.pullQuote}”
             </p>
           </blockquote>
 
           {story.body.slice(2).map((paragraph, idx) => (
-            <p key={idx} className="mt-7 text-lg leading-[1.85] text-ink/85">
+            <p key={idx} className="mt-6 text-[17.5px] leading-[1.85] text-ink/80">
               {paragraph}
             </p>
           ))}
 
-          {/* Secondary Atmospheric Photograph */}
           {story.secondaryImage && (
-            <figure className="my-12">
+            <figure className="my-12 rounded-2xl bg-white p-3 shadow-soft">
               <ClipRevealImage
                 src={story.secondaryImage}
                 alt={`Atmosphere from ${story.title}`}
-                className="aspect-[16/10] rounded-[6px] border border-brass/20"
+                className="aspect-[16/10] rounded-xl"
               />
-              <figcaption className="mt-3 text-center text-[11px] uppercase tracking-[0.18em] text-brass">
+              <figcaption className="pt-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-brass">
                 Coffeeshop Company® · Craft &amp; Atmosphere
               </figcaption>
             </figure>
           )}
         </div>
 
-        {/* Next Story Footer Strip */}
-        <div className="mx-auto mt-20 max-w-4xl border-t border-brass/35 pt-10">
-          <span className="editorial-label block">Continue Reading</span>
-          <div className="mt-4 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        {/* Next Story Card */}
+        <div className="mx-auto mt-16 max-w-4xl rounded-2xl border border-espresso/10 bg-white p-7 shadow-soft sm:p-10">
+          <span className="modern-eyebrow block">Continue Reading</span>
+          <div className="mt-3 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-ink/55">
-                {nextStory.issue}
-              </p>
-              <h2 className="editorial-h2 mt-2 text-2xl text-espresso sm:text-4xl">
+              <p className="text-xs font-medium text-ink/55">{nextStory.issue}</p>
+              <h2 className="modern-h2 mt-1.5 text-2xl text-espresso sm:text-3xl">
                 <Link
                   to={`/stories/${nextStory.slug}`}
-                  className="transition-colors hover:text-berry"
+                  className="transition-colors hover:text-brass"
                 >
                   {nextStory.title}
                 </Link>
@@ -123,7 +120,7 @@ export default function StoryDetailPage() {
 
             <Link
               to={`/stories/${nextStory.slug}`}
-              className="editorial-link flex-shrink-0 text-xs font-medium uppercase tracking-[0.18em] text-espresso hover:text-berry"
+              className="inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-brass hover:text-espresso"
             >
               <span>Next story</span>
               <span aria-hidden="true">→</span>

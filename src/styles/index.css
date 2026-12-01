@@ -3,25 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --espresso: #1E140F;
-  --roast: #3B2418;
-  --crema: #F3EBDD;
-  --milk: #FBF7F0;
-  --brass: #B08A4F;
-  --berry: #7A2E2A;
-  --ink: #2A211C;
+  /* Modern Architectural Coffeehouse Palette */
+  --espresso: #120D0A;
+  --roast: #221813;
+  --crema: #FAF8F5;
+  --milk: #FFFFFF;
+  --sand: #EFEAE2;
+  --brass: #C29659;
+  --berry: #8B2E2A;
+  --ink: #1C1613;
 
-  /* RGB triplets enabling Tailwind alpha utilities (e.g. bg-espresso/95, border-brass/30) */
-  --espresso-rgb: 30 20 15;
-  --roast-rgb: 59 36 24;
-  --crema-rgb: 243 235 221;
-  --milk-rgb: 251 247 240;
-  --brass-rgb: 176 138 79;
-  --berry-rgb: 122 46 42;
-  --ink-rgb: 42 33 28;
+  /* RGB triplets enabling Tailwind alpha modifiers */
+  --espresso-rgb: 18 13 10;
+  --roast-rgb: 34 24 19;
+  --crema-rgb: 250 248 245;
+  --milk-rgb: 255 255 255;
+  --sand-rgb: 239 234 226;
+  --brass-rgb: 194 150 89;
+  --berry-rgb: 139 46 42;
+  --ink-rgb: 28 22 19;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-height: 80px;
 }
 
 @layer base {
@@ -40,10 +42,6 @@
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, .font-editorial {
-    font-family: 'Playfair Display', Georgia, serif;
-  }
-
   ::-webkit-scrollbar {
     width: 7px;
   }
@@ -51,82 +49,58 @@
     background: var(--crema);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(59, 36, 24, 0.32);
-    border-radius: 4px;
+    background: rgba(18, 13, 10, 0.25);
+    border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--brass);
   }
 }
 
-/* Editorial typography utilities */
-.editorial-label {
+/* Modern Typographic Hierarchy */
+.modern-eyebrow {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.7rem;
-  line-height: 1.25;
-  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--brass);
   font-weight: 600;
+  color: var(--brass);
 }
 
-.editorial-display {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 400;
+.modern-display {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
-.editorial-h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 400;
+.modern-h2 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
 }
 
-.editorial-italic {
-  font-family: 'Playfair Display', Georgia, serif;
+.accent-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
   font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-/* Logo tinting: white transparent PNG tinted cleanly to --espresso (#1E140F) on light backgrounds */
+/* Crisp white transparent logo tinted cleanly to deep espresso on light headers */
 .logo-espresso {
-  filter: brightness(0) saturate(100%) invert(8%) sepia(24%) saturate(1100%) hue-rotate(335deg) brightness(95%) contrast(96%);
+  filter: brightness(0) saturate(100%) invert(5%) sepia(14%) saturate(900%) hue-rotate(335deg) brightness(95%) contrast(98%);
 }
 
-/* Warm Vienna editorial photography grade */
-.photo-warm {
-  filter: sepia(0.08) contrast(1.03) saturate(0.96) brightness(0.99);
-  transition: filter 0.6s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+/* Crisp HD Photography — NO aged sepia wash */
+.photo-crisp {
+  filter: contrast(1.03) saturate(1.04);
+  transition: transform 0.8s var(--ease-editorial), filter 0.5s var(--ease-editorial);
 }
 
-.photo-warm-hover:hover .photo-warm {
-  filter: sepia(0.03) contrast(1.05) saturate(1.02) brightness(1.01);
-}
-
-/* Warm greyscale map styling */
-.map-warm {
-  filter: grayscale(0.75) sepia(0.24) contrast(0.96) brightness(0.97);
-  transition: filter 0.5s var(--ease-editorial);
-}
-.map-warm:hover {
-  filter: grayscale(0.35) sepia(0.14) contrast(1.01) brightness(1);
-}
-
-/* Subtle tactile paper film grain overlay (4.2% opacity) */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.042;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
-}
-
-/* Animated editorial link underline */
+/* Modern sleek underline link */
 .editorial-link {
   position: relative;
   display: inline-flex;
@@ -138,13 +112,13 @@
   content: '';
   position: absolute;
   left: 0;
-  bottom: -4px;
+  bottom: -3px;
   width: 100%;
-  height: 1px;
+  height: 1.5px;
   background-color: currentColor;
-  transform: scaleX(0.35);
+  transform: scaleX(0.28);
   transform-origin: left center;
-  transition: transform 0.45s var(--ease-editorial);
+  transition: transform 0.4s var(--ease-editorial);
 }
 
 .editorial-link:hover::after,
@@ -152,13 +126,7 @@
   transform: scaleX(1);
 }
 
-/* Hairline brass rules */
-.brass-rule {
-  height: 1px;
-  background-color: rgba(176, 138, 79, 0.35);
-}
-
-/* Slow infinite editorial marquee */
+/* Smooth modern marquee */
 @keyframes marqueeScroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -171,7 +139,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 36s linear infinite;
+  animation: marqueeScroll 32s linear infinite;
 }
 
 .marquee-track:hover {
@@ -180,25 +148,37 @@
 
 /* Story drop cap */
 .drop-cap::first-letter {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   float: left;
-  font-size: 4.5rem;
-  line-height: 0.8;
+  font-size: 4.8rem;
+  line-height: 0.82;
   padding-right: 0.7rem;
-  padding-top: 0.22rem;
+  padding-top: 0.15rem;
   color: var(--espresso);
-  font-weight: 500;
 }
 
-/* Dotted menu leader */
-.menu-leader {
-  flex: 1 1 auto;
-  border-bottom: 1px dotted rgba(42, 33, 28, 0.32);
-  margin: 0 0.85rem;
-  transform: translateY(-5px);
+/* Modern Form Input */
+.modern-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(18, 13, 10, 0.14);
+  background-color: #FFFFFF;
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+  color: var(--espresso);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Respect prefers-reduced-motion */
+.modern-input::placeholder {
+  color: rgba(28, 22, 19, 0.4);
+}
+
+.modern-input:focus {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px rgba(194, 150, 89, 0.18);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;

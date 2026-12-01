@@ -36,7 +36,7 @@ export default function ContactPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const nextErrors = {};
-    if (!form.name.trim()) nextErrors.name = 'Please share your name.';
+    if (!form.name.trim()) nextErrors.name = 'Please enter your name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       nextErrors.email = 'Please provide a valid email address.';
     }
@@ -55,76 +55,60 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="bg-crema pb-24 pt-32 sm:pb-32 sm:pt-36">
+    <main className="bg-crema pb-24 pt-28 sm:pb-32 sm:pt-36">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Heading */}
-        <div className="border-b border-brass/30 pb-12">
-          <span className="editorial-label block">India Office · Faridabad</span>
+        <div className="pb-10">
+          <span className="modern-eyebrow block">India Office · Faridabad</span>
           <SplitHeading
             as="h1"
             immediate
-            delay={0.1}
-            className="editorial-display mt-4 text-[clamp(3.2rem,8.8vw,8.2rem)] text-espresso"
+            delay={0.08}
+            className="modern-display mt-3 text-[clamp(2.8rem,7vw,6.4rem)] text-espresso"
             lines={[
               <>
-                Let’s talk <em className="editorial-italic text-roast">coffee.</em>
+                Let’s talk <span className="accent-italic text-brass">coffee.</span>
               </>,
             ]}
           />
         </div>
 
-        {/* Contact Details + Form */}
-        <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Left Office Details */}
-          <div className="space-y-10 lg:col-span-5">
-            <div>
-              <p className="editorial-label">Address</p>
-              <address className="mt-3 not-italic text-base leading-relaxed text-espresso">
+        {/* Contact Info Cards + Modern Form */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-4 lg:col-span-5">
+            <div className="rounded-2xl border border-espresso/8 bg-white p-6 shadow-soft">
+              <p className="modern-eyebrow">Address</p>
+              <address className="mt-2.5 not-italic text-sm leading-relaxed text-espresso sm:text-base">
                 {SITE_INFO.address}
               </address>
             </div>
 
-            <div className="brass-rule" />
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-              <div>
-                <p className="editorial-label">Telephone</p>
-                <a
-                  href={SITE_INFO.phoneHref}
-                  className="mt-2 inline-block font-serif text-2xl text-espresso transition-colors hover:text-berry"
-                >
-                  {SITE_INFO.phoneDisplay}
-                </a>
-              </div>
-
-              <div>
-                <p className="editorial-label">Email</p>
-                <a
-                  href={SITE_INFO.emailHref}
-                  className="editorial-link mt-2 text-base text-espresso hover:text-berry"
-                >
-                  {SITE_INFO.email}
-                </a>
-              </div>
-
-              <div>
-                <p className="editorial-label">Office Hours</p>
-                <p className="mt-2 font-serif text-xl text-espresso">
-                  {SITE_INFO.hours}
-                </p>
-              </div>
+            <div className="rounded-2xl border border-espresso/8 bg-white p-6 shadow-soft">
+              <p className="modern-eyebrow">Telephone &amp; Email</p>
+              <a
+                href={SITE_INFO.phoneHref}
+                className="mt-2 block text-2xl font-semibold tracking-tight text-espresso transition-colors hover:text-brass"
+              >
+                {SITE_INFO.phoneDisplay}
+              </a>
+              <a
+                href={SITE_INFO.emailHref}
+                className="mt-1.5 block text-sm font-medium text-ink/75 transition-colors hover:text-brass"
+              >
+                {SITE_INFO.email}
+              </a>
             </div>
 
-            <div className="brass-rule" />
-
-            <p className="text-xs leading-relaxed text-ink/65">
-              {SITE_INFO.legalLine}
-            </p>
+            <div className="rounded-2xl border border-espresso/8 bg-white p-6 shadow-soft">
+              <p className="modern-eyebrow">Office Hours</p>
+              <p className="mt-2 text-lg font-semibold text-espresso">{SITE_INFO.hours}</p>
+              <p className="mt-3 border-t border-espresso/10 pt-3 text-xs text-ink/55">
+                {SITE_INFO.legalLine}
+              </p>
+            </div>
           </div>
 
-          {/* Right Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-[6px] border border-brass/35 bg-milk p-7 sm:p-11">
+            <div className="rounded-3xl border border-espresso/10 bg-white p-7 shadow-elevated sm:p-11">
               <AnimatePresence mode="wait">
                 {submitted ? (
                   <motion.div
@@ -132,14 +116,25 @@ export default function ContactPage() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     className="py-12 text-center"
                   >
-                    <span className="editorial-label">Message Sent</span>
-                    <h2 className="mt-3 font-serif text-3xl font-light text-espresso sm:text-4xl">
-                      We’ll be in touch, <em className="editorial-italic">{form.name}.</em>
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-espresso text-brass">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="h-6 w-6"
+                      >
+                        <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                    <span className="modern-eyebrow mt-6 block">Message Sent</span>
+                    <h2 className="modern-h2 mt-2 text-3xl text-espresso sm:text-4xl">
+                      We’ll be in touch, <span className="accent-italic text-brass">{form.name}.</span>
                     </h2>
-                    <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink/75">
+                    <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink/70">
                       Your message has been logged for our Faridabad office team. Thank you for writing to Coffeeshop Company® India.
                     </p>
                     <button
@@ -148,7 +143,7 @@ export default function ContactPage() {
                         setForm(INITIAL_CONTACT);
                         setSubmitted(false);
                       }}
-                      className="editorial-link mt-8 text-xs uppercase tracking-[0.18em] text-espresso hover:text-berry"
+                      className="mt-8 inline-flex items-center gap-2 rounded-full border border-espresso/20 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-espresso transition-colors hover:bg-espresso hover:text-white"
                     >
                       Send another message →
                     </button>
@@ -161,72 +156,72 @@ export default function ContactPage() {
                     exit={{ opacity: 0 }}
                     onSubmit={handleSubmit}
                     noValidate
-                    className="space-y-7"
+                    className="space-y-5"
                   >
-                    <div className="grid gap-7 sm:grid-cols-2">
-                      <div className="relative">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="ct-name"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                        >
+                          Your Name *
+                        </label>
                         <input
                           id="ct-name"
                           type="text"
                           value={form.name}
                           onChange={handleChange('name')}
-                          placeholder=" "
-                          className="peer w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-5 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          placeholder="Full name"
+                          className="modern-input"
                         />
-                        <label
-                          htmlFor="ct-name"
-                          className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                        >
-                          Your Name *
-                        </label>
                         {errors.name && (
-                          <p className="mt-1.5 text-xs text-berry">{errors.name}</p>
+                          <p className="mt-1.5 text-xs font-medium text-berry">{errors.name}</p>
                         )}
                       </div>
 
-                      <div className="relative">
+                      <div>
+                        <label
+                          htmlFor="ct-email"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                        >
+                          Email Address *
+                        </label>
                         <input
                           id="ct-email"
                           type="email"
                           value={form.email}
                           onChange={handleChange('email')}
-                          placeholder=" "
-                          className="peer w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-5 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          placeholder="name@example.com"
+                          className="modern-input"
                         />
-                        <label
-                          htmlFor="ct-email"
-                          className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                        >
-                          Email Address *
-                        </label>
                         {errors.email && (
-                          <p className="mt-1.5 text-xs text-berry">{errors.email}</p>
+                          <p className="mt-1.5 text-xs font-medium text-berry">{errors.email}</p>
                         )}
                       </div>
                     </div>
 
-                    <div className="grid gap-7 sm:grid-cols-2">
-                      <div className="relative">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="ct-phone"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                        >
+                          Phone (Optional)
+                        </label>
                         <input
                           id="ct-phone"
                           type="tel"
                           value={form.phone}
                           onChange={handleChange('phone')}
-                          placeholder=" "
-                          className="peer w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-5 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          placeholder="+91 98765 43210"
+                          className="modern-input"
                         />
-                        <label
-                          htmlFor="ct-phone"
-                          className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                        >
-                          Phone (Optional)
-                        </label>
                       </div>
 
                       <div>
                         <label
                           htmlFor="ct-subject"
-                          className="block text-[11px] uppercase tracking-[0.18em] text-brass"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
                         >
                           Topic
                         </label>
@@ -234,7 +229,7 @@ export default function ContactPage() {
                           id="ct-subject"
                           value={form.subject}
                           onChange={handleChange('subject')}
-                          className="mt-2 w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-1 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          className="modern-input"
                         >
                           <option value="General Enquiry">General Enquiry</option>
                           <option value="Franchise Discussion">Franchise Discussion</option>
@@ -244,29 +239,29 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="relative">
+                    <div>
+                      <label
+                        htmlFor="ct-message"
+                        className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                      >
+                        Your Message *
+                      </label>
                       <textarea
                         id="ct-message"
                         rows={5}
                         value={form.message}
                         onChange={handleChange('message')}
-                        placeholder=" "
-                        className="peer w-full resize-none border-b border-espresso/30 bg-transparent pb-2.5 pt-6 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                        placeholder="How can our team help you?"
+                        className="modern-input resize-none"
                       />
-                      <label
-                        htmlFor="ct-message"
-                        className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                      >
-                        Your Message *
-                      </label>
                       {errors.message && (
-                        <p className="mt-1.5 text-xs text-berry">{errors.message}</p>
+                        <p className="mt-1.5 text-xs font-medium text-berry">{errors.message}</p>
                       )}
                     </div>
 
                     <div className="pt-2">
                       <MagneticButton type="submit" variant="espresso" size="lg">
-                        Send Message
+                        Send Message →
                       </MagneticButton>
                     </div>
                   </motion.form>
@@ -276,14 +271,14 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Map Embed */}
-        <div className="mt-16 overflow-hidden rounded-[6px] border border-brass/30 bg-milk">
+        {/* Crisp Full-Color Map Container */}
+        <div className="mt-12 overflow-hidden rounded-3xl border border-espresso/10 bg-white p-2.5 shadow-soft">
           <iframe
             title="Pinnacle Business Tower, Faridabad — Coffeeshop Company India"
             src={SITE_INFO.mapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="map-warm h-[360px] w-full border-0 sm:h-[440px]"
+            className="h-[360px] w-full rounded-2xl border-0 sm:h-[440px]"
           />
         </div>
       </div>

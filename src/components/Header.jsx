@@ -4,7 +4,7 @@ import { NAV_LINKS } from '../data/content';
 import { MagneticButton } from './EditorialPrimitives';
 import MobileMenu from './MobileMenu';
 
-const DARK_HERO_ROUTES = ['/about', '/franchise'];
+const DARK_HERO_ROUTES = ['/', '/about', '/franchise'];
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -19,7 +19,7 @@ export default function Header() {
   useEffect(() => {
     setMenuOpen(false);
     setHidden(false);
-    setScrolled(window.scrollY > 36);
+    setScrolled(window.scrollY > 40);
     lastYRef.current = window.scrollY;
   }, [pathname]);
 
@@ -33,11 +33,11 @@ export default function Header() {
         const y = window.scrollY;
         const delta = y - lastYRef.current;
 
-        setScrolled(y > 36);
+        setScrolled(y > 40);
 
         if (y < 140 || menuOpen) {
           setHidden(false);
-        } else if (delta > 12) {
+        } else if (delta > 14) {
           setHidden(true);
         } else if (delta < -8) {
           setHidden(false);
@@ -56,13 +56,13 @@ export default function Header() {
     <>
       <header
         className={[
-          'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-editorial',
+          'fixed inset-x-0 top-0 z-50 transition-all duration-400 ease-editorial',
           hidden ? '-translate-y-full' : 'translate-y-0',
           scrolled
-            ? 'border-b border-brass/30 bg-crema text-ink shadow-header'
+            ? 'border-b border-espresso/10 bg-white text-ink shadow-soft'
             : useLightText
-              ? 'border-b border-crema/10 bg-transparent text-crema'
-              : 'border-b border-transparent bg-transparent text-ink',
+              ? 'border-b border-white/10 bg-transparent text-white'
+              : 'border-b border-espresso/8 bg-crema text-ink',
         ].join(' ')}
       >
         <div className="mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[82px] lg:px-12">
@@ -83,7 +83,7 @@ export default function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-7 lg:flex xl:gap-9"
+            className="hidden items-center gap-1 lg:flex"
           >
             {NAV_LINKS.map((item) => (
               <NavLink
@@ -92,28 +92,18 @@ export default function Header() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   [
-                    'relative py-1.5 text-[12.5px] font-medium tracking-[0.06em] transition-colors duration-300',
+                    'rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-250',
                     useLightText
                       ? isActive
-                        ? 'text-crema'
-                        : 'text-crema/75 hover:text-crema'
+                        ? 'bg-white/15 text-white'
+                        : 'text-white/75 hover:bg-white/10 hover:text-white'
                       : isActive
-                        ? 'text-espresso'
-                        : 'text-ink/70 hover:text-espresso',
+                        ? 'bg-espresso text-white'
+                        : 'text-ink/70 hover:bg-sand hover:text-espresso',
                   ].join(' ')
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    <span>{item.label}</span>
-                    <span
-                      className={[
-                        'absolute inset-x-0 bottom-0 h-[1.5px] bg-brass transition-transform duration-300 origin-left',
-                        isActive ? 'scale-x-100' : 'scale-x-0',
-                      ].join(' ')}
-                    />
-                  </>
-                )}
+                {item.label}
               </NavLink>
             ))}
           </nav>
@@ -121,7 +111,7 @@ export default function Header() {
           <div className="hidden items-center lg:flex">
             <MagneticButton
               to="/franchise"
-              variant={useLightText ? 'crema' : 'espresso'}
+              variant={useLightText ? 'white' : 'espresso'}
               size="sm"
             >
               Own a Franchise
@@ -134,25 +124,25 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="relative z-50 flex h-11 w-11 items-center justify-center lg:hidden"
+            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-full border border-current/15 lg:hidden"
           >
-            <div className="flex w-6 flex-col items-end gap-1.5">
+            <div className="flex w-5 flex-col items-end gap-1.5">
               <span
                 className={[
                   'block h-[1.5px] transition-all duration-300',
                   menuOpen
-                    ? 'w-6 translate-y-[3.75px] rotate-45 bg-crema'
+                    ? 'w-5 translate-y-[3.75px] rotate-45 bg-white'
                     : useLightText
-                      ? 'w-6 bg-crema'
-                      : 'w-6 bg-espresso',
+                      ? 'w-5 bg-white'
+                      : 'w-5 bg-espresso',
                 ].join(' ')}
               />
               <span
                 className={[
                   'block h-[1.5px] transition-all duration-300',
                   menuOpen
-                    ? 'w-6 -translate-y-[3.75px] -rotate-45 bg-crema'
-                    : 'w-4 bg-brass',
+                    ? 'w-5 -translate-y-[3.75px] -rotate-45 bg-white'
+                    : 'w-3.5 bg-brass',
                 ].join(' ')}
               />
             </div>

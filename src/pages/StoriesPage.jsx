@@ -12,67 +12,59 @@ export default function StoriesPage() {
   const [featured, ...rest] = STORIES;
 
   return (
-    <main className="bg-crema pb-24 pt-32 sm:pb-32 sm:pt-36">
+    <main className="bg-crema pb-24 pt-28 sm:pb-32 sm:pt-36">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Masthead */}
-        <div className="border-b border-brass/30 pb-12">
-          <div className="flex items-center justify-between">
-            <span className="editorial-label">The Coffeehouse Journal</span>
-            <span className="hidden text-xs uppercase tracking-[0.2em] text-ink/55 sm:inline">
-              Vienna · Parndorf · India
-            </span>
-          </div>
+        <div className="pb-10">
+          <span className="modern-eyebrow block">The Coffeehouse Journal</span>
           <SplitHeading
             as="h1"
             immediate
-            delay={0.1}
-            className="editorial-display mt-4 text-[clamp(3rem,8vw,7.4rem)] text-espresso"
+            delay={0.08}
+            className="modern-display mt-3 text-[clamp(2.8rem,6.8vw,6rem)] text-espresso"
             lines={[
               <>
-                Stories from the <em className="editorial-italic">counter.</em>
+                Stories from the <span className="accent-italic text-brass">counter.</span>
               </>,
             ]}
           />
         </div>
 
-        {/* Featured Story Spread */}
-        <article className="grid items-center gap-10 border-b border-brass/30 py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
+        {/* Featured Story Card */}
+        <article className="grid items-center gap-8 overflow-hidden rounded-3xl border border-espresso/8 bg-white p-5 shadow-elevated sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
           <Link to={`/stories/${featured.slug}`} className="block lg:col-span-7">
             <ClipRevealImage
               src={featured.image}
               alt={featured.alt}
               priority
-              className="aspect-[16/10] rounded-[6px] border border-brass/25"
+              className="aspect-[16/10] rounded-2xl"
             />
           </Link>
 
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-brass">
-              <span>Featured Essay</span>
-              <span className="h-[1px] w-6 bg-brass/50" />
-              <span>{featured.readTime}</span>
+            <div className="flex items-center gap-3">
+              <span className="rounded-full bg-espresso px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brass">
+                Featured Story
+              </span>
+              <span className="text-xs font-medium text-ink/55">{featured.readTime}</span>
             </div>
 
-            <h2 className="editorial-h2 mt-5 text-[clamp(2rem,3.6vw,3.3rem)] text-espresso">
-              <Link
-                to={`/stories/${featured.slug}`}
-                className="transition-colors hover:text-berry"
-              >
+            <h2 className="modern-h2 mt-5 text-2xl text-espresso sm:text-4xl">
+              <Link to={`/stories/${featured.slug}`} className="transition-colors hover:text-brass">
                 {featured.title}
               </Link>
             </h2>
 
-            <p className="mt-5 text-base leading-relaxed text-ink/80">
+            <p className="mt-4 text-base leading-relaxed text-ink/70">
               {featured.excerpt}
             </p>
 
-            <blockquote className="mt-6 border-l border-brass pl-5 font-serif text-lg italic text-roast">
+            <blockquote className="mt-6 rounded-xl bg-crema p-5 font-serif text-xl italic text-roast">
               “{featured.pullQuote}”
             </blockquote>
 
             <Link
               to={`/stories/${featured.slug}`}
-              className="editorial-link mt-8 text-xs font-medium uppercase tracking-[0.18em] text-espresso hover:text-berry"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-brass hover:text-espresso"
             >
               <span>Read full story</span>
               <span aria-hidden="true">→</span>
@@ -80,40 +72,41 @@ export default function StoriesPage() {
           </div>
         </article>
 
-        {/* Remaining Stories — Magazine Two-Column Editorial Spread */}
-        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Remaining Stories */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8">
           {rest.map((story) => (
-            <article key={story.slug} className="flex flex-col">
+            <article
+              key={story.slug}
+              className="flex flex-col overflow-hidden rounded-2xl border border-espresso/8 bg-white p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-7"
+            >
               <Link to={`/stories/${story.slug}`} className="block">
                 <ClipRevealImage
                   src={story.image}
                   alt={story.alt}
-                  className="aspect-[16/10] rounded-[6px] border border-brass/20"
+                  className="aspect-[16/10] rounded-xl"
                 />
               </Link>
 
-              <div className="mt-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-brass">
-                <span>{story.issue}</span>
-                <span className="h-[1px] w-5 bg-brass/50" />
-                <span>{story.date}</span>
+              <div className="mt-6 flex items-center gap-3">
+                <span className="rounded-full bg-sand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-espresso">
+                  {story.issue}
+                </span>
+                <span className="text-xs font-medium text-ink/55">{story.date}</span>
               </div>
 
-              <h2 className="editorial-h2 mt-4 text-[clamp(1.75rem,3vw,2.6rem)] text-espresso">
-                <Link
-                  to={`/stories/${story.slug}`}
-                  className="transition-colors hover:text-berry"
-                >
+              <h2 className="modern-h2 mt-4 text-2xl text-espresso sm:text-3xl">
+                <Link to={`/stories/${story.slug}`} className="transition-colors hover:text-brass">
                   {story.title}
                 </Link>
               </h2>
 
-              <p className="mt-4 text-base leading-relaxed text-ink/75">
+              <p className="mt-3 flex-1 text-base leading-relaxed text-ink/70">
                 {story.excerpt}
               </p>
 
               <Link
                 to={`/stories/${story.slug}`}
-                className="editorial-link mt-6 w-fit text-xs font-medium uppercase tracking-[0.18em] text-espresso hover:text-berry"
+                className="editorial-link mt-6 w-fit text-xs font-semibold uppercase tracking-[0.16em] text-espresso hover:text-brass"
               >
                 <span>Read story</span>
                 <span aria-hidden="true">→</span>

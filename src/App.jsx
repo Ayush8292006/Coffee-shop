@@ -134,7 +134,6 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="film-grain" aria-hidden="true" />
       <WelcomeScreen />
       <CustomCursor />
       <ScrollToTopOnRoute />

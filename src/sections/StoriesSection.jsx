@@ -3,19 +3,21 @@ import { STORIES } from '../data/content';
 import { ClipRevealImage, SplitHeading } from '../components/EditorialPrimitives';
 
 export default function StoriesSection() {
+  const [lead, ...others] = STORIES;
+
   return (
-    <section className="border-t border-brass/25 bg-milk py-24 sm:py-32">
+    <section className="bg-sand py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Heading Row */}
-        <div className="flex flex-col justify-between gap-6 border-b border-brass/30 pb-10 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <span className="editorial-label block">05 — Journal</span>
+            <span className="modern-eyebrow block">05 — Journal</span>
             <SplitHeading
               as="h2"
-              className="editorial-h2 mt-3 text-[clamp(2.5rem,5.4vw,4.8rem)] text-espresso"
+              className="modern-h2 mt-3 text-[clamp(2.2rem,4.6vw,4rem)] text-espresso"
               lines={[
                 <>
-                  Stories from the <em className="editorial-italic">counter</em>
+                  Stories from the <span className="accent-italic text-roast">counter</span>
                 </>,
               ]}
             />
@@ -23,74 +25,92 @@ export default function StoriesSection() {
 
           <Link
             to="/stories"
-            className="editorial-link text-xs font-medium uppercase tracking-[0.18em] text-espresso hover:text-berry"
+            className="inline-flex items-center gap-2 rounded-full border border-espresso/15 bg-white px-5 py-2.5 text-xs font-semibold text-espresso transition-colors hover:bg-espresso hover:text-white"
           >
             <span>Read all stories</span>
             <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        {/* Alternating Editorial Story Rows (NOT cards) */}
-        <div className="divide-y divide-brass/25">
-          {STORIES.map((story, idx) => {
-            const isReversed = idx % 2 === 1;
-            return (
-              <article
-                key={story.slug}
-                className="grid items-center gap-8 py-14 lg:grid-cols-12 lg:gap-14 lg:py-20"
-              >
-                {/* Image Column */}
-                <Link
-                  to={`/stories/${story.slug}`}
-                  className={[
-                    'block lg:col-span-6',
-                    isReversed ? 'lg:order-2' : 'lg:order-1',
-                  ].join(' ')}
-                >
-                  <ClipRevealImage
-                    src={story.image}
-                    alt={story.alt}
-                    className="aspect-[16/10] rounded-[4px] border border-brass/20"
-                  />
+        {/* Lead Wide Story Card */}
+        <article className="mt-12 grid items-center gap-8 overflow-hidden rounded-2xl border border-espresso/8 bg-white p-5 shadow-soft sm:p-8 lg:grid-cols-12 lg:gap-10">
+          <Link to={`/stories/${lead.slug}`} className="block lg:col-span-7">
+            <ClipRevealImage
+              src={lead.image}
+              alt={lead.alt}
+              className="aspect-[16/10] rounded-xl"
+            />
+          </Link>
+
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <span className="rounded-full bg-sand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-espresso">
+                {lead.issue}
+              </span>
+              <span className="text-xs font-medium text-ink/50">{lead.readTime}</span>
+            </div>
+
+            <h3 className="modern-h2 mt-5 text-2xl text-espresso sm:text-3xl">
+              <Link to={`/stories/${lead.slug}`} className="transition-colors hover:text-brass">
+                {lead.title}
+              </Link>
+            </h3>
+
+            <p className="mt-4 text-sm leading-relaxed text-ink/70 sm:text-base">
+              {lead.excerpt}
+            </p>
+
+            <Link
+              to={`/stories/${lead.slug}`}
+              className="editorial-link mt-7 text-xs font-semibold uppercase tracking-[0.16em] text-espresso hover:text-brass"
+            >
+              <span>Read full story</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </article>
+
+        {/* Secondary 2-Column Modern Story Cards */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-8">
+          {others.map((story) => (
+            <article
+              key={story.slug}
+              className="flex flex-col overflow-hidden rounded-2xl border border-espresso/8 bg-white p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-7"
+            >
+              <Link to={`/stories/${story.slug}`} className="block">
+                <ClipRevealImage
+                  src={story.image}
+                  alt={story.alt}
+                  className="aspect-[16/10] rounded-xl"
+                />
+              </Link>
+
+              <div className="mt-6 flex items-center gap-3">
+                <span className="rounded-full bg-sand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-espresso">
+                  {story.issue}
+                </span>
+                <span className="text-xs font-medium text-ink/50">{story.readTime}</span>
+              </div>
+
+              <h3 className="modern-h2 mt-4 text-xl text-espresso sm:text-2xl">
+                <Link to={`/stories/${story.slug}`} className="transition-colors hover:text-brass">
+                  {story.title}
                 </Link>
+              </h3>
 
-                {/* Copy Column */}
-                <div
-                  className={[
-                    'lg:col-span-6',
-                    isReversed ? 'lg:order-1 lg:pr-6' : 'lg:order-2 lg:pl-6',
-                  ].join(' ')}
-                >
-                  <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.2em] text-brass">
-                    <span>{story.issue}</span>
-                    <span className="h-[1px] w-6 bg-brass/50" aria-hidden="true" />
-                    <span>{story.readTime}</span>
-                  </div>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/70 sm:text-[15px]">
+                {story.excerpt}
+              </p>
 
-                  <h3 className="editorial-h2 mt-5 text-[clamp(1.75rem,3vw,2.8rem)] text-espresso">
-                    <Link
-                      to={`/stories/${story.slug}`}
-                      className="transition-colors duration-300 hover:text-berry"
-                    >
-                      {story.title}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-5 max-w-lg text-base leading-relaxed text-ink/75">
-                    {story.excerpt}
-                  </p>
-
-                  <Link
-                    to={`/stories/${story.slug}`}
-                    className="editorial-link mt-7 text-xs font-medium uppercase tracking-[0.18em] text-espresso hover:text-berry"
-                  >
-                    <span>Read story</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+              <Link
+                to={`/stories/${story.slug}`}
+                className="editorial-link mt-6 w-fit text-xs font-semibold uppercase tracking-[0.16em] text-espresso hover:text-brass"
+              >
+                <span>Read story</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>

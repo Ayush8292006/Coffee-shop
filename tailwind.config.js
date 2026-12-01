@@ -11,22 +11,16 @@ export default {
         brass: 'rgb(var(--brass-rgb) / <alpha-value>)',
         berry: 'rgb(var(--berry-rgb) / <alpha-value>)',
         ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+        sand: 'rgb(var(--sand-rgb) / <alpha-value>)',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-      },
-      borderRadius: {
-        editorial: '4px',
-        card: '6px',
-      },
-      letterSpacing: {
-        label: '0.2em',
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       boxShadow: {
-        editorial: '0 16px 40px -12px rgba(30, 20, 15, 0.08)',
-        card: '0 8px 24px -8px rgba(30, 20, 15, 0.06)',
-        header: '0 10px 30px -14px rgba(30, 20, 15, 0.12)',
+        soft: '0 4px 20px -4px rgba(18, 13, 10, 0.06)',
+        elevated: '0 20px 50px -15px rgba(18, 13, 10, 0.14)',
+        dark: '0 24px 60px -15px rgba(0, 0, 0, 0.45)',
       },
       transitionTimingFunction: {
         editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',

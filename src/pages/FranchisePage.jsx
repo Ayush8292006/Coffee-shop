@@ -99,84 +99,92 @@ export default function FranchisePage() {
 
   return (
     <main>
-      {/* 01 HERO */}
-      <section className="relative flex min-h-[84vh] items-end overflow-hidden bg-espresso pb-16 pt-32 text-crema sm:pb-24">
+      {/* 01 MODERN DARK HERO */}
+      <section className="relative flex min-h-[82vh] items-end overflow-hidden bg-espresso pb-16 pt-32 text-white sm:pb-24">
         <img
           src={FRANCHISE_PAGE_CONTENT.heroImage}
           alt={FRANCHISE_PAGE_CONTENT.heroAlt}
           loading="eager"
-          className="photo-warm absolute inset-0 h-full w-full object-cover opacity-40"
+          className="photo-crisp absolute inset-0 h-full w-full object-cover opacity-40"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-espresso/30"
+          className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/65 to-espresso/30"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <span className="editorial-label block">{FRANCHISE_PAGE_CONTENT.heroLabel}</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brass">
+            {FRANCHISE_PAGE_CONTENT.heroLabel}
+          </span>
+
           <SplitHeading
             as="h1"
             immediate
-            delay={0.12}
-            className="editorial-display mt-5 max-w-5xl text-[clamp(2.8rem,6.8vw,6.4rem)] text-crema"
+            delay={0.08}
+            className="modern-display mt-5 max-w-5xl text-[clamp(2.6rem,6vw,5.6rem)] text-white"
             lines={[
               'The Coffeeshop Company®',
               <>
-                as a <em className="editorial-italic text-brass">Franchise Partner</em>
+                as a <span className="accent-italic text-brass">Franchise Partner</span>
               </>,
             ]}
           />
 
-          <div className="mt-9 flex flex-wrap items-center gap-6">
-            <MagneticButton onClick={scrollToEnquiry} variant="crema" size="lg">
-              Submit Franchise Enquiry
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+            The only Viennese coffeehouse brand where every partner receives products, services, knowledge, and technologies all under one roof.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <MagneticButton onClick={scrollToEnquiry} variant="white" size="lg">
+              <span>Submit Franchise Enquiry</span>
+              <span aria-hidden="true">→</span>
             </MagneticButton>
-            <a
-              href={SITE_INFO.phoneHref}
-              className="editorial-link text-xs uppercase tracking-[0.18em] text-crema/85 hover:text-brass"
-            >
-              <span>Speak with India Desk · {SITE_INFO.phoneDisplay}</span>
-            </a>
+            <MagneticButton href={SITE_INFO.phoneHref} variant="outlineLight" size="lg">
+              Call India Desk · {SITE_INFO.phoneDisplay}
+            </MagneticButton>
           </div>
         </div>
       </section>
 
-      {/* 02 INTRO — FAMILY-OWNED STEWARDSHIP */}
-      <section className="bg-crema py-24 sm:py-32">
-        <div className="mx-auto grid max-w-[1440px] items-start gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-          <div className="lg:col-span-5">
-            <span className="editorial-label block">{intro.label}</span>
-            <SplitHeading
-              as="h2"
-              className="editorial-h2 mt-4 text-[clamp(2.2rem,4.2vw,3.7rem)] text-espresso"
-              lines={[intro.heading]}
-            />
-          </div>
-
-          <div className="space-y-6 text-lg leading-relaxed text-ink/85 lg:col-span-7 lg:pt-6">
-            {intro.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            <div className="brass-rule pt-0" />
-            <p className="font-serif text-xl italic leading-relaxed text-roast">
-              “The economic success of our franchise partners matters just as much to us as the satisfaction of our guests.”
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 03 SUPPORT YOU RECEIVE (6 NUMBERED EDITORIAL ITEMS + BESPOKE LINE SVGS) */}
-      <section className="border-y border-brass/30 bg-milk py-24 sm:py-32">
+      {/* 02 INTRO — PARTNERSHIP PHILOSOPHY */}
+      <section className="bg-crema py-24 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-6 border-b border-brass/30 pb-10 lg:flex-row lg:items-end">
-            <div>
-              <span className="editorial-label block">02 — Operational Backing</span>
+          <div className="grid items-start gap-10 rounded-3xl border border-espresso/8 bg-white p-7 shadow-soft sm:p-12 lg:grid-cols-12 lg:gap-16 lg:p-14">
+            <div className="lg:col-span-5">
+              <span className="modern-eyebrow block">{intro.label}</span>
               <SplitHeading
                 as="h2"
-                className="editorial-h2 mt-3 text-[clamp(2.4rem,5vw,4.4rem)] text-espresso"
+                className="modern-h2 mt-3 text-[clamp(2rem,3.8vw,3.3rem)] text-espresso"
+                lines={[intro.heading]}
+              />
+            </div>
+
+            <div className="space-y-5 text-base leading-relaxed text-ink/75 sm:text-lg lg:col-span-7">
+              {intro.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              <div className="rounded-2xl bg-crema p-6">
+                <p className="font-serif text-2xl italic leading-snug text-espresso">
+                  “The economic success of our franchise partners matters just as much to us as the satisfaction of our guests.”
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 03 SUPPORT YOU RECEIVE (6-CARD MODERN BENTO GRID) */}
+      <section className="bg-sand py-24 sm:py-32">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <span className="modern-eyebrow block">02 — Operational Backing</span>
+              <SplitHeading
+                as="h2"
+                className="modern-h2 mt-3 text-[clamp(2.2rem,4.5vw,3.9rem)] text-espresso"
                 lines={[
                   <>
-                    Support you <em className="editorial-italic">receive.</em>
+                    Support you <span className="accent-italic text-roast">receive.</span>
                   </>,
                 ]}
               />
@@ -186,61 +194,26 @@ export default function FranchisePage() {
             </p>
           </div>
 
-          <div className="mt-4 divide-y divide-brass/25">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {supportItems.map((item) => (
               <div
                 key={item.number}
-                className="grid items-start gap-6 py-8 md:grid-cols-12 md:items-center md:py-10"
-              >
-                <div className="flex items-center gap-5 md:col-span-2">
-                  <span className="font-serif text-3xl font-light text-brass">
-                    {item.number}
-                  </span>
-                  <FranchiseLineIcon name={item.icon} className="h-7 w-7 text-espresso" />
-                </div>
-
-                <h3 className="font-serif text-2xl font-light text-espresso md:col-span-4">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-ink/80 sm:text-base md:col-span-6">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 04 YOUR ADVANTAGES */}
-      <section className="bg-crema py-24 sm:py-32">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <span className="editorial-label block">03 — Commercial Foundation</span>
-          <SplitHeading
-            as="h2"
-            className="editorial-h2 mt-3 text-[clamp(2.4rem,5vw,4.4rem)] text-espresso"
-            lines={[
-              <>
-                Your <em className="editorial-italic">Advantages.</em>
-              </>,
-            ]}
-          />
-
-          <div className="mt-14 grid gap-8 border-t border-brass/35 pt-12 sm:grid-cols-2 lg:grid-cols-4">
-            {advantages.map((adv) => (
-              <div
-                key={adv.number}
-                className="flex flex-col justify-between border-l border-brass/35 pl-6"
+                className="flex flex-col justify-between rounded-2xl border border-espresso/8 bg-white p-7 shadow-soft transition-transform duration-300 hover:-translate-y-1"
               >
                 <div>
-                  <span className="font-serif text-4xl font-light text-brass">
-                    {adv.number}
-                  </span>
-                  <h3 className="mt-5 font-serif text-2xl font-light text-espresso">
-                    {adv.title}
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sand text-espresso">
+                      <FranchiseLineIcon name={item.icon} className="h-6 w-6 text-espresso" />
+                    </div>
+                    <span className="text-xs font-semibold tracking-[0.16em] text-brass">
+                      {item.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-lg font-semibold tracking-tight text-espresso">
+                    {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/75">
-                    {adv.description}
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink/70">
+                    {item.description}
                   </p>
                 </div>
               </div>
@@ -249,40 +222,77 @@ export default function FranchisePage() {
         </div>
       </section>
 
-      {/* 05 EVERYTHING UNDER ONE ROOF — THEOPHIL GROUP (DARK SHOWCASE) */}
-      <section className="bg-espresso py-24 text-crema sm:py-32">
+      {/* 04 YOUR ADVANTAGES */}
+      <section className="bg-crema py-24 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="grid items-end gap-8 border-b border-brass/25 pb-12 lg:grid-cols-12">
+          <span className="modern-eyebrow block">03 — Commercial Foundation</span>
+          <SplitHeading
+            as="h2"
+            className="modern-h2 mt-3 text-[clamp(2.2rem,4.5vw,3.9rem)] text-espresso"
+            lines={[
+              <>
+                Your <span className="accent-italic text-brass">Advantages.</span>
+              </>,
+            ]}
+          />
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {advantages.map((adv) => (
+              <div
+                key={adv.number}
+                className="rounded-2xl border border-espresso/8 bg-white p-7 shadow-soft"
+              >
+                <span className="inline-flex rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brass">
+                  {adv.number}
+                </span>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-espresso">
+                  {adv.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                  {adv.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05 EVERYTHING UNDER ONE ROOF — THEOPHIL GROUP (DARK KPI BENTO) */}
+      <section className="bg-espresso py-24 text-white sm:py-32">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="grid items-end gap-8 border-b border-white/10 pb-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="editorial-label block">{theophilGroup.label}</span>
+              <span className="modern-eyebrow block">{theophilGroup.label}</span>
               <SplitHeading
                 as="h2"
-                className="editorial-display mt-4 text-[clamp(2.6rem,5.6vw,5.1rem)] text-crema"
+                className="modern-display mt-3 text-[clamp(2.4rem,5vw,4.5rem)] text-white"
                 lines={[
                   'Everything under one roof —',
-                  <em className="editorial-italic text-brass">Theophil Group</em>,
+                  <span className="accent-italic text-brass">Theophil Group</span>,
                 ]}
               />
             </div>
-            <p className="text-sm leading-relaxed text-crema/75 sm:text-base lg:col-span-5">
+            <p className="text-sm leading-relaxed text-white/70 sm:text-base lg:col-span-5">
               {theophilGroup.subcopy}
             </p>
           </div>
 
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {theophilGroup.pillars.map((pillar) => (
               <div
                 key={pillar.title}
-                className="flex flex-col border-t border-brass/35 pt-7"
+                className="flex flex-col rounded-2xl border border-white/10 bg-roast/80 p-7"
               >
-                <p className="font-serif text-[clamp(3rem,4.5vw,4.4rem)] font-light leading-none text-brass">
+                <p className="text-5xl font-semibold leading-none tracking-[-0.04em] text-brass tabular-nums">
                   {pillar.stat}
                 </p>
-                <span className="editorial-label mt-3 text-crema/70">{pillar.unit}</span>
-                <h3 className="mt-5 font-serif text-xl font-light text-crema">
+                <span className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                  {pillar.unit}
+                </span>
+                <h3 className="mt-5 text-lg font-semibold text-white">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-crema/70">
+                <p className="mt-2.5 text-sm leading-relaxed text-white/65">
                   {pillar.description}
                 </p>
               </div>
@@ -292,28 +302,33 @@ export default function FranchisePage() {
       </section>
 
       {/* 06 WHO WE'RE LOOKING FOR */}
-      <section className="bg-milk py-24 sm:py-32">
+      <section className="bg-crema py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
           <div className="lg:col-span-6">
-            <span className="editorial-label block">{partnerProfile.label}</span>
+            <span className="modern-eyebrow block">{partnerProfile.label}</span>
             <SplitHeading
               as="h2"
-              className="editorial-h2 mt-3 text-[clamp(2.3rem,4.6vw,4rem)] text-espresso"
+              className="modern-h2 mt-3 text-[clamp(2.2rem,4.4vw,3.8rem)] text-espresso"
               lines={[
                 <>
-                  Who we’re <em className="editorial-italic">looking for.</em>
+                  Who we’re <span className="accent-italic text-brass">looking for.</span>
                 </>,
               ]}
             />
-            <p className="mt-5 max-w-md text-base leading-relaxed text-ink/75">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">
               {partnerProfile.subcopy}
             </p>
 
-            <ul className="mt-9 divide-y divide-brass/25 border-y border-brass/25">
+            <ul className="mt-8 space-y-3">
               {partnerProfile.criteria.map((criterion, idx) => (
-                <li key={criterion} className="flex items-baseline gap-5 py-4">
-                  <span className="font-serif text-lg text-brass">0{idx + 1}</span>
-                  <span className="text-base leading-relaxed text-espresso">
+                <li
+                  key={criterion}
+                  className="flex items-center gap-4 rounded-xl border border-espresso/8 bg-white px-5 py-4 shadow-soft"
+                >
+                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-sand text-xs font-semibold text-espresso">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-sm font-medium leading-relaxed text-espresso sm:text-base">
                     {criterion}
                   </span>
                 </li>
@@ -322,61 +337,63 @@ export default function FranchisePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <ClipRevealImage
-              src="/images/franchise-partner.jpg"
-              alt="Coffeeshop Company franchise partner coffeehouse interior"
-              className="aspect-[4/3] rounded-[6px] border border-brass/25"
-            />
-            <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-brass">
-              Hands-on hospitality · Performance-driven ownership
-            </p>
+            <div className="rounded-2xl bg-white p-3 shadow-elevated">
+              <ClipRevealImage
+                src="/images/franchise-partner.jpg"
+                alt="Coffeeshop Company franchise partner coffeehouse interior"
+                className="aspect-[4/3] rounded-xl"
+              />
+              <p className="px-2 pb-1 pt-3 text-xs font-medium text-ink/60">
+                Hands-on hospitality · Performance-oriented ownership
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 07 STICKY-SIDE 4-STEP PROCESS */}
-      <section className="border-t border-brass/30 bg-crema py-24 sm:py-32">
+      {/* 07 STICKY-SIDE 4-STEP LAUNCH ROADMAP */}
+      <section className="bg-sand py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1440px] items-start gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-          {/* Pinned Left Column on Desktop */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="editorial-label block">06 — Path to Opening</span>
+            <span className="modern-eyebrow block">06 — Path to Opening</span>
             <SplitHeading
               as="h2"
-              className="editorial-h2 mt-4 text-[clamp(2.4rem,4.6vw,4.2rem)] text-espresso"
+              className="modern-h2 mt-3 text-[clamp(2.2rem,4.4vw,3.9rem)] text-espresso"
               lines={[
                 'Four clear steps',
                 <>
-                  to <em className="editorial-italic">launch day.</em>
+                  to <span className="accent-italic text-roast">launch day.</span>
                 </>,
               ]}
             />
-            <p className="mt-6 max-w-sm text-base leading-relaxed text-ink/75">
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-ink/70">
               From your initial conversation with our India team to Austrian academy training and opening-day espresso pulls.
             </p>
             <div className="mt-8 hidden lg:block">
               <MagneticButton onClick={scrollToEnquiry} variant="espresso" size="md">
-                Start Step 01 — Enquire
+                Start Step 01 — Enquire →
               </MagneticButton>
             </div>
           </div>
 
-          {/* Scrolling Right Steps */}
-          <div className="space-y-8 lg:col-span-7">
+          <div className="space-y-5 lg:col-span-7">
             {processSteps.map((item) => (
               <div
                 key={item.step}
-                className="rounded-[6px] border border-brass/30 bg-milk p-7 sm:p-10"
+                className="rounded-2xl border border-espresso/8 bg-white p-7 shadow-soft sm:p-9"
               >
-                <div className="flex items-baseline justify-between border-b border-brass/25 pb-4">
-                  <span className="font-serif text-4xl font-light text-brass sm:text-5xl">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-sm font-semibold text-brass">
                     {item.step}
                   </span>
-                  <span className="editorial-label">{item.duration}</span>
+                  <span className="rounded-full bg-sand px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-espresso">
+                    {item.duration}
+                  </span>
                 </div>
-                <h3 className="mt-6 font-serif text-3xl font-light text-espresso">
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight text-espresso">
                   {item.title}
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-ink/80">
+                <p className="mt-3 text-base leading-relaxed text-ink/70">
                   {item.description}
                 </p>
               </div>
@@ -385,81 +402,75 @@ export default function FranchisePage() {
         </div>
       </section>
 
-      {/* 08 FRANCHISE ENQUIRY FORM */}
-      <section
-        id="franchise-enquiry"
-        className="border-t border-brass/30 bg-milk py-24 sm:py-32"
-      >
+      {/* 08 EXECUTIVE FRANCHISE ENQUIRY FORM */}
+      <section id="franchise-enquiry" className="bg-crema py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
           <div className="lg:col-span-5">
-            <span className="editorial-label block">07 — Partner Application</span>
+            <span className="modern-eyebrow block">07 — Partner Application</span>
             <SplitHeading
               as="h2"
-              className="editorial-h2 mt-4 text-[clamp(2.4rem,4.6vw,4.2rem)] text-espresso"
+              className="modern-h2 mt-3 text-[clamp(2.2rem,4.4vw,3.9rem)] text-espresso"
               lines={[
                 <>
-                  Begin your <em className="editorial-italic">enquiry.</em>
+                  Begin your <span className="accent-italic text-brass">enquiry.</span>
                 </>,
               ]}
             />
-            <p className="mt-6 text-base leading-relaxed text-ink/75">
-              Share a few details about your city, experience, and timeline. Our franchise development desk responds within two business days.
+            <p className="mt-5 text-base leading-relaxed text-ink/70">
+              Share your city, hospitality experience, and investment horizon. Our India franchise development desk responds within two business days.
             </p>
 
-            <div className="mt-10 space-y-4 border-t border-brass/30 pt-6 text-sm">
-              <div>
-                <p className="editorial-label">Direct Desk</p>
+            <div className="mt-8 space-y-4">
+              <div className="rounded-2xl border border-espresso/8 bg-white p-5 shadow-soft">
+                <p className="modern-eyebrow">Direct Desk</p>
                 <a
                   href={SITE_INFO.phoneHref}
-                  className="mt-1 block font-serif text-xl text-espresso hover:text-berry"
+                  className="mt-1.5 block text-xl font-semibold text-espresso hover:text-brass"
                 >
                   {SITE_INFO.phoneDisplay}
                 </a>
-              </div>
-              <div>
-                <p className="editorial-label">Email</p>
                 <a
                   href={SITE_INFO.emailHref}
-                  className="mt-1 block text-ink/85 hover:text-berry"
+                  className="mt-1 block text-sm text-ink/70 hover:text-brass"
                 >
                   {SITE_INFO.email}
                 </a>
               </div>
-              <div>
-                <p className="editorial-label">Hours</p>
-                <p className="mt-1 text-ink/80">{SITE_INFO.hours}</p>
+              <div className="rounded-2xl border border-espresso/8 bg-white p-5 shadow-soft">
+                <p className="modern-eyebrow">Office Hours</p>
+                <p className="mt-1.5 text-base font-medium text-espresso">{SITE_INFO.hours}</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-[6px] border border-brass/35 bg-crema p-7 sm:p-11">
+            <div className="rounded-3xl border border-espresso/10 bg-white p-7 shadow-elevated sm:p-11">
               <AnimatePresence mode="wait">
                 {submitted ? (
                   <motion.div
                     key="franchise-success"
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     className="py-12 text-center"
                   >
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-brass text-brass">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-espresso text-brass">
                       <svg
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         className="h-6 w-6"
                       >
                         <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                    <span className="editorial-label mt-6 block">Enquiry Received</span>
-                    <h3 className="mt-3 font-serif text-3xl font-light text-espresso sm:text-4xl">
-                      Thank you, <em className="editorial-italic">{form.name}.</em>
+                    <span className="modern-eyebrow mt-6 block">Enquiry Received</span>
+                    <h3 className="modern-h2 mt-2 text-3xl text-espresso sm:text-4xl">
+                      Thank you, <span className="accent-italic text-brass">{form.name}.</span>
                     </h3>
-                    <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink/75">
+                    <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink/70">
                       Your franchise enquiry for <strong>{form.city}</strong> has been logged for our India franchise desk. We will reach out at {form.phone} or {form.email}.
                     </p>
                     <button
@@ -468,7 +479,7 @@ export default function FranchisePage() {
                         setForm(INITIAL_FORM);
                         setSubmitted(false);
                       }}
-                      className="editorial-link mt-8 text-xs uppercase tracking-[0.18em] text-espresso hover:text-berry"
+                      className="mt-8 inline-flex items-center gap-2 rounded-full border border-espresso/20 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-espresso transition-colors hover:bg-espresso hover:text-white"
                     >
                       Submit another enquiry →
                     </button>
@@ -481,102 +492,97 @@ export default function FranchisePage() {
                     exit={{ opacity: 0 }}
                     onSubmit={handleSubmit}
                     noValidate
-                    className="space-y-7"
+                    className="space-y-6"
                   >
-                    <div className="grid gap-7 sm:grid-cols-2">
-                      {/* Name */}
-                      <div className="relative">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="fr-name"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                        >
+                          Full Name *
+                        </label>
                         <input
                           id="fr-name"
                           type="text"
                           value={form.name}
                           onChange={handleChange('name')}
-                          placeholder=" "
-                          className="peer w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-5 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          placeholder="e.g. Aarav Sharma"
+                          className="modern-input"
                         />
-                        <label
-                          htmlFor="fr-name"
-                          className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                        >
-                          Full Name *
-                        </label>
                         {errors.name && (
-                          <p className="mt-1.5 text-xs text-berry">{errors.name}</p>
+                          <p className="mt-1.5 text-xs font-medium text-berry">{errors.name}</p>
                         )}
                       </div>
 
-                      {/* Phone */}
-                      <div className="relative">
+                      <div>
+                        <label
+                          htmlFor="fr-phone"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                        >
+                          Phone Number *
+                        </label>
                         <input
                           id="fr-phone"
                           type="tel"
                           value={form.phone}
                           onChange={handleChange('phone')}
-                          placeholder=" "
-                          className="peer w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-5 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          placeholder="+91 98765 43210"
+                          className="modern-input"
                         />
-                        <label
-                          htmlFor="fr-phone"
-                          className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                        >
-                          Phone Number *
-                        </label>
                         {errors.phone && (
-                          <p className="mt-1.5 text-xs text-berry">{errors.phone}</p>
+                          <p className="mt-1.5 text-xs font-medium text-berry">{errors.phone}</p>
                         )}
                       </div>
                     </div>
 
-                    <div className="grid gap-7 sm:grid-cols-2">
-                      {/* Email */}
-                      <div className="relative">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="fr-email"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                        >
+                          Email Address *
+                        </label>
                         <input
                           id="fr-email"
                           type="email"
                           value={form.email}
                           onChange={handleChange('email')}
-                          placeholder=" "
-                          className="peer w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-5 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          placeholder="name@company.com"
+                          className="modern-input"
                         />
-                        <label
-                          htmlFor="fr-email"
-                          className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                        >
-                          Email Address *
-                        </label>
                         {errors.email && (
-                          <p className="mt-1.5 text-xs text-berry">{errors.email}</p>
+                          <p className="mt-1.5 text-xs font-medium text-berry">{errors.email}</p>
                         )}
                       </div>
 
-                      {/* City */}
-                      <div className="relative">
+                      <div>
+                        <label
+                          htmlFor="fr-city"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                        >
+                          Preferred City *
+                        </label>
                         <input
                           id="fr-city"
                           type="text"
                           value={form.city}
                           onChange={handleChange('city')}
-                          placeholder=" "
-                          className="peer w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-5 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          placeholder="e.g. Gurugram, Mumbai, Bengaluru"
+                          className="modern-input"
                         />
-                        <label
-                          htmlFor="fr-city"
-                          className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                        >
-                          Preferred City *
-                        </label>
                         {errors.city && (
-                          <p className="mt-1.5 text-xs text-berry">{errors.city}</p>
+                          <p className="mt-1.5 text-xs font-medium text-berry">{errors.city}</p>
                         )}
                       </div>
                     </div>
 
-                    <div className="grid gap-7 sm:grid-cols-2">
-                      {/* Investment Capacity Select */}
+                    <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="fr-investment"
-                          className="block text-[11px] uppercase tracking-[0.18em] text-brass"
+                          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
                         >
                           Investment Capacity *
                         </label>
@@ -584,9 +590,9 @@ export default function FranchisePage() {
                           id="fr-investment"
                           value={form.investment}
                           onChange={handleChange('investment')}
-                          className="mt-2 w-full border-b border-espresso/30 bg-transparent pb-2.5 pt-1 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                          className="modern-input"
                         >
-                          <option value="">Select capacity</option>
+                          <option value="">Select planned investment</option>
                           {INVESTMENT_OPTIONS.map((opt) => (
                             <option key={opt} value={opt}>
                               {opt}
@@ -594,16 +600,17 @@ export default function FranchisePage() {
                           ))}
                         </select>
                         {errors.investment && (
-                          <p className="mt-1.5 text-xs text-berry">{errors.investment}</p>
+                          <p className="mt-1.5 text-xs font-medium text-berry">
+                            {errors.investment}
+                          </p>
                         )}
                       </div>
 
-                      {/* Own a property? Yes/No */}
                       <div>
-                        <span className="block text-[11px] uppercase tracking-[0.18em] text-brass">
+                        <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75">
                           Do you own a property?
                         </span>
-                        <div className="mt-2.5 flex gap-3">
+                        <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-crema p-1.5">
                           {['Yes', 'No'].map((option) => {
                             const active = form.ownsProperty === option;
                             return (
@@ -615,10 +622,10 @@ export default function FranchisePage() {
                                 }
                                 aria-pressed={active}
                                 className={[
-                                  'flex-1 rounded-[4px] border py-2 text-xs uppercase tracking-[0.16em] transition-colors',
+                                  'rounded-lg py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-all',
                                   active
-                                    ? 'border-espresso bg-espresso text-crema'
-                                    : 'border-espresso/30 bg-transparent text-espresso hover:border-espresso',
+                                    ? 'bg-espresso text-white shadow-sm'
+                                    : 'text-ink/70 hover:text-espresso',
                                 ].join(' ')}
                               >
                                 {option}
@@ -629,30 +636,29 @@ export default function FranchisePage() {
                       </div>
                     </div>
 
-                    {/* Message */}
-                    <div className="relative">
+                    <div>
+                      <label
+                        htmlFor="fr-message"
+                        className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink/75"
+                      >
+                        Hospitality Experience &amp; Site Notes (Optional)
+                      </label>
                       <textarea
                         id="fr-message"
                         rows={4}
                         value={form.message}
                         onChange={handleChange('message')}
-                        placeholder=" "
-                        className="peer w-full resize-none border-b border-espresso/30 bg-transparent pb-2.5 pt-6 text-sm text-espresso outline-none transition-colors focus:border-brass"
+                        placeholder="Tell us about your foodservice background or proposed location..."
+                        className="modern-input resize-none"
                       />
-                      <label
-                        htmlFor="fr-message"
-                        className="pointer-events-none absolute left-0 top-1 text-[11px] uppercase tracking-[0.18em] text-brass transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-xs peer-placeholder-shown:text-ink/55 peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-brass"
-                      >
-                        Hospitality Experience &amp; Site Notes (Optional)
-                      </label>
                     </div>
 
                     <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
-                      <p className="text-xs text-ink/60">
-                        All franchise enquiries are kept strictly confidential.
+                      <p className="text-xs text-ink/55">
+                        All franchise applications are kept strictly confidential.
                       </p>
                       <MagneticButton type="submit" variant="espresso" size="lg">
-                        Submit Franchise Enquiry
+                        Submit Franchise Enquiry →
                       </MagneticButton>
                     </div>
                   </motion.form>

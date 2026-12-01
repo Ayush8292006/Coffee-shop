@@ -7,15 +7,14 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Refined, reliable line-by-line mask reveal heading.
- * Uses gentle vertical lift + mask clip with guaranteed trigger reliability.
+ * Clean line-by-line mask reveal heading.
  */
 export function SplitHeading({
   as: Tag = 'h2',
   lines = [],
   className = '',
   immediate = false,
-  delay = 0.08,
+  delay = 0.06,
 }) {
   const containerRef = useRef(null);
   const prefersReduced = useReducedMotion();
@@ -30,19 +29,19 @@ export function SplitHeading({
       const tweenVars = {
         y: 0,
         opacity: 1,
-        duration: 0.9,
-        stagger: 0.1,
+        duration: 0.85,
+        stagger: 0.09,
         ease: 'power3.out',
         delay: immediate ? delay : 0,
         clearProps: 'transform,opacity',
       };
 
       if (immediate) {
-        gsap.fromTo(innerLines, { y: 36, opacity: 0 }, tweenVars);
+        gsap.fromTo(innerLines, { y: 32, opacity: 0 }, tweenVars);
       } else {
         gsap.fromTo(
           innerLines,
-          { y: 32, opacity: 0 },
+          { y: 28, opacity: 0 },
           {
             ...tweenVars,
             scrollTrigger: {
@@ -61,7 +60,7 @@ export function SplitHeading({
   return (
     <Tag ref={containerRef} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.16em] -mb-[0.1em]">
+        <span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.1em]">
           <span data-split-line className="block will-change-transform">
             {line}
             {i < lines.length - 1 ? ' ' : ''}
@@ -73,7 +72,7 @@ export function SplitHeading({
 }
 
 /**
- * Subtle editorial reveal (clip-path inset 100% -> 0% + gentle scale 1.1 -> 1).
+ * Crisp modern reveal image (gentle clip + subtle scale 1.08 -> 1, HD true-color).
  */
 export function ClipRevealImage({
   src,
@@ -102,20 +101,20 @@ export function ClipRevealImage({
 
       tl.fromTo(
         wrapRef.current,
-        { clipPath: 'inset(14% 0% 0% 0%)', opacity: 0.2 },
+        { clipPath: 'inset(10% 0% 0% 0%)', opacity: 0.3 },
         {
           clipPath: 'inset(0% 0% 0% 0%)',
           opacity: 1,
-          duration: 1.0,
+          duration: 0.9,
           ease: 'expo.out',
           clearProps: 'clipPath,opacity',
         }
       ).fromTo(
         imgRef.current,
-        { scale: 1.1 },
+        { scale: 1.08 },
         {
           scale: 1,
-          duration: 1.2,
+          duration: 1.1,
           ease: 'power3.out',
           clearProps: 'transform',
         },
@@ -131,7 +130,7 @@ export function ClipRevealImage({
       ref={wrapRef}
       onClick={onClick}
       data-cursor={cursorView ? 'view' : undefined}
-      className={['photo-warm-hover overflow-hidden bg-roast/10 shadow-card', className].join(' ')}
+      className={['group overflow-hidden bg-espresso/10', className].join(' ')}
     >
       <img
         ref={imgRef}
@@ -139,21 +138,24 @@ export function ClipRevealImage({
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
-        className={['photo-warm h-full w-full object-cover will-change-transform', imgClassName].join(' ')}
+        className={[
+          'photo-crisp h-full w-full object-cover will-change-transform group-hover:scale-[1.03]',
+          imgClassName,
+        ].join(' ')}
       />
     </div>
   );
 }
 
 /**
- * Subtle magnetic CTA button (desktop only; crisp editorial press & hover transition).
+ * Modern pill CTA button with subtle magnetic pull on desktop.
  */
 export function MagneticButton({
   to,
   href,
   onClick,
   type = 'button',
-  variant = 'espresso',
+  variant = 'espresso', // 'espresso' | 'white' | 'brass' | 'outline' | 'outlineLight'
   size = 'md',
   className = '',
   children,
@@ -175,9 +177,9 @@ export function MagneticButton({
       const relX = e.clientX - rect.left - rect.width / 2;
       const relY = e.clientY - rect.top - rect.height / 2;
       gsap.to(el, {
-        x: relX * 0.16,
-        y: relY * 0.2,
-        duration: 0.4,
+        x: relX * 0.14,
+        y: relY * 0.18,
+        duration: 0.38,
         ease: 'power3.out',
       });
     };
@@ -186,7 +188,7 @@ export function MagneticButton({
       gsap.to(el, {
         x: 0,
         y: 0,
-        duration: 0.6,
+        duration: 0.55,
         ease: 'power3.out',
       });
     };
@@ -200,21 +202,22 @@ export function MagneticButton({
   }, [prefersReduced, disabled]);
 
   const variants = {
-    espresso: 'bg-espresso text-crema border border-espresso hover:bg-berry hover:border-berry shadow-sm',
-    crema: 'bg-crema text-espresso border border-crema hover:bg-brass hover:border-brass hover:text-espresso shadow-sm',
-    outline: 'bg-transparent text-espresso border border-espresso/40 hover:border-espresso hover:bg-espresso hover:text-crema',
-    outlineLight: 'bg-transparent text-crema border border-crema/45 hover:border-brass hover:bg-brass hover:text-espresso',
-    brass: 'bg-brass text-espresso border border-brass hover:bg-crema hover:border-crema',
+    espresso: 'bg-espresso text-white border border-espresso hover:bg-roast hover:border-roast shadow-soft',
+    white: 'bg-white text-espresso border border-white hover:bg-brass hover:border-brass hover:text-espresso shadow-soft',
+    crema: 'bg-white text-espresso border border-white hover:bg-brass hover:border-brass shadow-soft',
+    brass: 'bg-brass text-espresso border border-brass hover:bg-white hover:border-white shadow-soft',
+    outline: 'bg-transparent text-espresso border border-espresso/20 hover:border-espresso hover:bg-espresso hover:text-white',
+    outlineLight: 'bg-transparent text-white border border-white/25 hover:border-white hover:bg-white hover:text-espresso',
   };
 
   const sizes = {
-    sm: 'px-5 py-2.5 text-[11px] tracking-[0.16em]',
-    md: 'px-7 py-3.5 text-[11.5px] tracking-[0.16em]',
-    lg: 'px-8 py-4 text-xs tracking-[0.18em]',
+    sm: 'px-5 py-2.5 text-[12px] tracking-[0.04em]',
+    md: 'px-7 py-3.5 text-[13px] tracking-[0.04em]',
+    lg: 'px-8 py-4 text-[13.5px] tracking-[0.05em]',
   };
 
   const baseClasses = [
-    'inline-flex items-center justify-center gap-2.5 rounded-[4px] font-sans font-semibold uppercase transition-colors duration-300 ease-editorial will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-crema disabled:opacity-50',
+    'inline-flex items-center justify-center gap-2.5 rounded-full font-sans font-semibold transition-colors duration-300 ease-editorial will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 disabled:opacity-50',
     variants[variant] || variants.espresso,
     sizes[size] || sizes.md,
     className,
@@ -250,14 +253,14 @@ export function MagneticButton({
 }
 
 /**
- * Custom thin-line editorial SVGs (bespoke strokes, 1.25px) for Franchise support pillars.
+ * Custom thin-line architectural SVGs for Franchise support pillars.
  */
-export function FranchiseLineIcon({ name, className = 'h-7 w-7 text-brass' }) {
+export function FranchiseLineIcon({ name, className = 'h-6 w-6 text-espresso' }) {
   const shared = {
     viewBox: '0 0 32 32',
     fill: 'none',
     stroke: 'currentColor',
-    strokeWidth: '1.25',
+    strokeWidth: '1.5',
     strokeLinecap: 'round',
     strokeLinejoin: 'round',
     className,
@@ -292,7 +295,7 @@ export function FranchiseLineIcon({ name, className = 'h-7 w-7 text-brass' }) {
     case 'software':
       return (
         <svg {...shared}>
-          <rect x="4" y="6" width="24" height="16" rx="1.5" />
+          <rect x="4" y="6" width="24" height="16" rx="2" />
           <path d="M12 26h8M16 22v4" />
           <path d="M9 17l4-4 3.5 2.5L22 10" />
         </svg>

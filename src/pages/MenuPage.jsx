@@ -35,36 +35,36 @@ export default function MenuPage() {
   };
 
   return (
-    <main className="bg-crema pb-24 pt-32 sm:pb-32 sm:pt-36">
+    <main className="bg-crema pb-24 pt-28 sm:pb-32 sm:pt-36">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Page Header */}
-        <div className="grid items-end gap-8 border-b border-brass/30 pb-12 lg:grid-cols-12">
+        {/* Modern Header */}
+        <div className="grid items-end gap-8 pb-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <span className="editorial-label block">House Carte · Viennese Bar &amp; Bakery</span>
+            <span className="modern-eyebrow block">House Menu · Viennese Bar &amp; Bakery</span>
             <SplitHeading
               as="h1"
               immediate
-              delay={0.1}
-              className="editorial-display mt-4 text-[clamp(3rem,7.8vw,7rem)] text-espresso"
+              delay={0.08}
+              className="modern-display mt-3 text-[clamp(2.8rem,6.8vw,6rem)] text-espresso"
               lines={[
                 <>
-                  Crafted to <em className="editorial-italic">order.</em>
+                  Crafted to <span className="accent-italic text-brass">order.</span>
                 </>,
               ]}
             />
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <p className="text-sm leading-relaxed text-ink/75">
-              Self-roasted 100% highland Arabica, natural whole-leaf teas, organic lemonades, and oven-baked Viennese specialties.
+            <p className="text-sm leading-relaxed text-ink/70 sm:text-base">
+              Self-roasted 100% highland Arabica, natural whole-leaf teas, organic lemonades, and traditional Viennese delicacies.
             </p>
           </div>
         </div>
 
-        {/* Category Tabs with Sliding Brass Underline */}
+        {/* Modern Segmented Pill Category Tabs */}
         <div
           role="tablist"
           aria-label="Menu Categories"
-          className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-b border-brass/25 pb-4"
+          className="inline-flex flex-wrap gap-2 rounded-2xl border border-espresso/10 bg-white p-2 shadow-soft"
         >
           {MENU_CATEGORIES.map((cat) => {
             const isActive = cat.id === activeId;
@@ -76,116 +76,125 @@ export default function MenuPage() {
                 aria-selected={isActive}
                 onClick={() => handleSelectTab(cat.id)}
                 className={[
-                  'relative pb-3 font-serif text-xl font-light transition-colors sm:text-2xl',
-                  isActive ? 'text-espresso' : 'text-ink/50 hover:text-espresso',
+                  'relative rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors',
+                  isActive ? 'text-white' : 'text-ink/70 hover:text-espresso',
                 ].join(' ')}
               >
-                {cat.label}
                 {isActive && (
                   <motion.span
-                    layoutId="menu-tab-underline"
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-x-0 -bottom-[17px] h-[2px] bg-brass"
+                    layoutId="menu-active-pill"
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 rounded-xl bg-espresso"
                   />
                 )}
+                <span className="relative z-10">{cat.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Menu Spread */}
+        {/* Modern Menu Layout */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.id}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10"
           >
-            {/* Left Category Visual & Note */}
+            {/* Left Category Visual Card */}
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <div className="overflow-hidden rounded-[6px] border border-brass/25 bg-milk">
-                <div className="aspect-[4/5] overflow-hidden">
+              <div className="overflow-hidden rounded-2xl border border-espresso/8 bg-white p-3 shadow-soft">
+                <div className="aspect-[4/4] overflow-hidden rounded-xl sm:aspect-[4/5]">
                   <img
                     src={activeCategory.image}
                     alt={activeCategory.label}
                     loading="lazy"
-                    className="photo-warm h-full w-full object-cover"
+                    className="photo-crisp h-full w-full object-cover"
                   />
                 </div>
-                <div className="p-6">
-                  <span className="editorial-label">{activeCategory.label}</span>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/75">
+                <div className="p-4">
+                  <span className="modern-eyebrow">{activeCategory.label}</span>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/70">
                     {activeCategory.intro}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Restaurant-Style Dotted Leader List */}
+            {/* Right Clean Modern Menu Grid */}
             <div className="lg:col-span-8">
-              <div className="rounded-[6px] border border-brass/30 bg-milk px-6 py-8 sm:px-10 sm:py-12">
-                <div className="mb-8 flex items-baseline justify-between border-b border-brass/30 pb-4">
-                  <h2 className="font-serif text-3xl font-light text-espresso">
-                    {activeCategory.label}
-                  </h2>
-                  <span className="editorial-label">In-Store Selection</span>
-                </div>
-
-                <ul className="divide-y divide-brass/20">
-                  {activeCategory.items.map((item) => (
-                    <li
-                      key={item.name}
-                      className={[
-                        'py-6 first:pt-2 last:pb-2',
-                        item.signature ? 'relative' : '',
-                      ].join(' ')}
-                    >
-                      <div className="flex items-baseline gap-2">
-                        <div className="flex flex-wrap items-center gap-3">
-                          <h3 className="font-serif text-xl font-normal text-espresso sm:text-2xl">
-                            {item.name}
-                          </h3>
-                          {item.signature && (
-                            <span className="rounded-[3px] border border-berry/35 bg-berry/10 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-berry">
-                              House Signature
-                            </span>
-                          )}
-                        </div>
-
-                        <span className="menu-leader hidden sm:block" aria-hidden="true" />
-
-                        <span className="ml-auto flex-shrink-0 font-sans text-xs uppercase tracking-[0.16em] text-brass">
-                          Ask in store
-                        </span>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {activeCategory.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className={[
+                      'flex flex-col justify-between rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated',
+                      item.signature
+                        ? 'border-brass/50 bg-espresso text-white shadow-soft'
+                        : 'border-espresso/8 bg-white text-espresso shadow-soft',
+                    ].join(' ')}
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h2
+                          className={[
+                            'text-lg font-semibold tracking-tight',
+                            item.signature ? 'text-white' : 'text-espresso',
+                          ].join(' ')}
+                        >
+                          {item.name}
+                        </h2>
+                        {item.signature && (
+                          <span className="flex-shrink-0 rounded-full bg-brass px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-espresso">
+                            Signature
+                          </span>
+                        )}
                       </div>
 
-                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/75">
+                      <p
+                        className={[
+                          'mt-2.5 text-sm leading-relaxed',
+                          item.signature ? 'text-white/75' : 'text-ink/70',
+                        ].join(' ')}
+                      >
                         {item.description}
                       </p>
-                    </li>
-                  ))}
-                </ul>
+                    </div>
 
-                <div className="mt-10 border-t border-brass/25 pt-6 text-xs leading-relaxed text-ink/60">
-                  Seasonal specialties and regional pairings rotate across the year. Allergen details and plant-based milk alternatives are available at the counter.
-                </div>
+                    <div
+                      className={[
+                        'mt-5 flex items-center justify-between border-t pt-3.5 text-xs font-semibold uppercase tracking-[0.14em]',
+                        item.signature
+                          ? 'border-white/15 text-brass'
+                          : 'border-espresso/10 text-brass',
+                      ].join(' ')}
+                    >
+                      <span>Availability</span>
+                      <span>Ask in store</span>
+                    </div>
+                  </div>
+                ))}
               </div>
+
+              <p className="mt-6 text-xs leading-relaxed text-ink/55">
+                Seasonal specialties and regional pairings rotate across the year. Allergen details and plant-based milk alternatives are available at the counter.
+              </p>
             </div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom Franchise Prompt */}
-        <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-brass/30 pt-10 sm:flex-row sm:items-center">
+        {/* Franchise Callout Card */}
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-espresso/10 bg-white p-7 shadow-soft sm:flex-row sm:items-center sm:p-10">
           <div>
-            <span className="editorial-label">Turnkey Menu &amp; R&amp;D</span>
-            <p className="mt-2 font-serif text-2xl font-light text-espresso">
+            <span className="modern-eyebrow">Turnkey Menu &amp; R&amp;D</span>
+            <p className="mt-2 text-xl font-semibold tracking-tight text-espresso sm:text-2xl">
               Interested in bringing our full Viennese menu to your city?
             </p>
           </div>
           <MagneticButton to="/franchise" variant="espresso" size="md">
-            Explore Franchise
+            Explore Franchise →
           </MagneticButton>
         </div>
       </div>

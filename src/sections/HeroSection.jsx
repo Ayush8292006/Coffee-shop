@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { HERO_CONTENT } from '../data/content';
+import { BRAND_STATS_CONFIG, HERO_CONTENT } from '../data/content';
 import { MagneticButton, SplitHeading } from '../components/EditorialPrimitives';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -10,8 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection() {
   const sectionRef = useRef(null);
-  const archImgRef = useRef(null);
-  const insetImgRef = useRef(null);
+  const bgRef = useRef(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -20,19 +18,8 @@ export default function HeroSection() {
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       mm.add('(min-width: 1024px)', () => {
-        gsap.to(archImgRef.current, {
+        gsap.to(bgRef.current, {
           yPercent: 10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
-        gsap.to(insetImgRef.current, {
-          yPercent: -10,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -45,13 +32,13 @@ export default function HeroSection() {
 
       gsap.fromTo(
         '[data-hero-fade]',
-        { opacity: 0, y: 18 },
+        { opacity: 0, y: 20 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.85,
-          stagger: 0.09,
-          delay: 0.15,
+          duration: 0.8,
+          stagger: 0.08,
+          delay: 0.12,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         }
@@ -74,26 +61,51 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-crema pt-24 lg:pt-28"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-espresso pt-24 text-white lg:pt-28"
     >
-      {/* Main Split Editorial Composition */}
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-12 px-5 pb-12 pt-4 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pb-16">
-        {/* Left Editorial Column */}
-        <div className="relative z-10 lg:col-span-7">
-          <div className="flex items-center gap-3.5" data-hero-fade>
-            <span className="inline-block h-[1px] w-9 bg-brass" aria-hidden="true" />
-            <span className="editorial-label">{HERO_CONTENT.label}</span>
+      {/* Full-bleed HD coffeehouse hero backdrop */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          ref={bgRef}
+          src={HERO_CONTENT.primaryImage.src}
+          alt={HERO_CONTENT.primaryImage.alt}
+          loading="eager"
+          decoding="sync"
+          className="photo-crisp h-[112%] w-full -translate-y-[4%] object-cover object-center opacity-55 will-change-transform"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/82 to-espresso/45"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-espresso/60"
+        />
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-10 px-5 pb-12 pt-6 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pb-16">
+        {/* Left Display Column */}
+        <div className="lg:col-span-7">
+          <div
+            data-hero-fade
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-brass" aria-hidden="true" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brass">
+              {HERO_CONTENT.label}
+            </span>
           </div>
 
           <SplitHeading
             as="h1"
             immediate
             delay={0.08}
-            className="editorial-display mt-6 text-[clamp(2.85rem,6.1vw,5.75rem)] text-espresso"
+            className="modern-display mt-6 text-[clamp(2.85rem,6vw,5.6rem)] text-white"
             lines={[
               'Coffee crafted',
               <>
-                with <em className="editorial-italic text-roast">creativity</em>
+                with <span className="accent-italic text-brass">creativity</span>
               </>,
               '& precision.',
             ]}
@@ -101,123 +113,95 @@ export default function HeroSection() {
 
           <p
             data-hero-fade
-            className="mt-7 max-w-lg text-[15.5px] leading-[1.7] text-ink/80 sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
           >
             {HERO_CONTENT.subtext}
           </p>
 
           <div
             data-hero-fade
-            className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5"
+            className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <MagneticButton to={HERO_CONTENT.primaryCta.to} variant="espresso" size="lg">
-              {HERO_CONTENT.primaryCta.label}
+            <MagneticButton to={HERO_CONTENT.primaryCta.to} variant="white" size="lg">
+              <span>{HERO_CONTENT.primaryCta.label}</span>
+              <span aria-hidden="true">→</span>
             </MagneticButton>
 
-            <Link
+            <MagneticButton
               to={HERO_CONTENT.secondaryCta.to}
-              className="editorial-link py-1 text-xs font-semibold uppercase tracking-[0.18em] text-espresso transition-colors hover:text-berry"
+              variant="outlineLight"
+              size="lg"
             >
-              <span>{HERO_CONTENT.secondaryCta.label}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          {/* Refined editorial heritage bar */}
-          <div
-            data-hero-fade
-            className="mt-12 hidden items-center gap-9 border-t border-brass/35 pt-7 text-xs text-ink/70 sm:flex"
-          >
-            <div>
-              <span className="block font-serif text-xl text-espresso">100%</span>
-              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-brass">
-                Highland Arabica
-              </span>
-            </div>
-            <div className="h-8 w-[1px] bg-brass/30" aria-hidden="true" />
-            <div>
-              <span className="block font-serif text-xl text-espresso">UNESCO 2011</span>
-              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-brass">
-                Viennese Heritage
-              </span>
-            </div>
-            <div className="h-8 w-[1px] bg-brass/30" aria-hidden="true" />
-            <div>
-              <span className="block font-serif text-xl text-espresso">Neusiedl am See</span>
-              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-brass">
-                In-House Roastery
-              </span>
-            </div>
+              {HERO_CONTENT.secondaryCta.label}
+            </MagneticButton>
           </div>
         </div>
 
-        {/* Right Arch Visual + Overlapping Inset */}
-        <div className="relative lg:col-span-5">
-          <div className="relative mx-auto max-w-[460px] lg:ml-auto lg:mr-0 lg:max-w-none">
-            {/* Outer subtle architectural arch outline */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-2.5 hidden rounded-t-[999px] rounded-b-[6px] border border-brass/25 sm:block"
-            />
-
-            {/* Tall Arch Frame */}
+        {/* Right Modern Architectural Bento Card */}
+        <div data-hero-fade className="lg:col-span-5">
+          <div className="ml-auto grid max-w-md gap-4 lg:max-w-none">
+            {/* Espresso Extraction Visual Card */}
             <div
               data-cursor="view"
-              className="photo-warm-hover relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[4px] border border-brass/35 bg-roast/10 shadow-editorial sm:aspect-[3/4]"
+              className="group relative overflow-hidden rounded-2xl border border-white/15 bg-roast shadow-dark"
             >
-              <img
-                ref={archImgRef}
-                src={HERO_CONTENT.primaryImage.src}
-                alt={HERO_CONTENT.primaryImage.alt}
-                loading="eager"
-                decoding="sync"
-                className="photo-warm h-[112%] w-full -translate-y-[5%] object-cover will-change-transform"
-              />
-            </div>
-
-            {/* Smaller Overlapping Espresso Inset (bottom-left) */}
-            <div
-              ref={insetImgRef}
-              data-cursor="view"
-              className="photo-warm-hover absolute -bottom-6 -left-3 z-20 w-[44%] max-w-[205px] overflow-hidden rounded-[6px] border-2 border-crema bg-espresso shadow-editorial sm:-bottom-8 sm:-left-10"
-            >
-              <div className="aspect-[4/5] overflow-hidden">
+              <div className="aspect-[16/10] overflow-hidden">
                 <img
                   src={HERO_CONTENT.secondaryImage.src}
                   alt={HERO_CONTENT.secondaryImage.alt}
                   loading="eager"
-                  className="photo-warm h-full w-full object-cover"
+                  className="photo-crisp h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="bg-espresso px-3.5 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-crema">
-                Fresh Extraction
+              <div className="flex items-center justify-between px-5 py-4">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brass">
+                    In-House Roastery · Austria
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-white">
+                    100% Highland Arabica Extraction
+                  </p>
+                </div>
+                <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-white/80">
+                  Neusiedl am See
+                </span>
               </div>
             </div>
 
-            {/* Editorial Plate Number */}
-            <div
-              aria-hidden="true"
-              className="absolute -right-5 top-10 hidden rotate-90 origin-right text-[10px] font-semibold uppercase tracking-[0.24em] text-brass lg:block"
-            >
-              Plate 01 · Vienna
+            {/* 2 Mini KPI Tiles */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="rounded-2xl border border-white/12 bg-roast/90 p-5">
+                <p className="text-3xl font-semibold tracking-tight text-white tabular-nums">
+                  {BRAND_STATS_CONFIG.SHOPS_COUNT}
+                </p>
+                <p className="mt-1 text-xs font-medium text-white/60">
+                  Shops across {BRAND_STATS_CONFIG.COUNTRIES_COUNT} countries
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/12 bg-roast/90 p-5">
+                <p className="text-3xl font-semibold tracking-tight text-brass tabular-nums">
+                  2011
+                </p>
+                <p className="mt-1 text-xs font-medium text-white/60">
+                  UNESCO Vienna Heritage
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Infinite Marquee Strip */}
-      <div className="mt-10 border-y border-brass/30 bg-milk py-4">
+      {/* Bottom Sleek Ticker Bar */}
+      <div className="relative z-10 border-t border-white/10 bg-roast/90 py-4">
         <div className="overflow-hidden">
           <div className="marquee-track">
             {marqueeLoop.map((item, index) => (
               <span
                 key={`${item}-${index}`}
-                className="flex items-center whitespace-nowrap font-serif text-[15px] tracking-[0.03em] text-espresso/85 sm:text-base"
+                className="flex items-center whitespace-nowrap text-xs font-medium uppercase tracking-[0.2em] text-white/80"
               >
-                <span className="px-6 sm:px-8">{item}</span>
-                <span className="text-brass" aria-hidden="true">
-                  ·
-                </span>
+                <span className="px-7">{item}</span>
+                <span className="h-1 w-1 rounded-full bg-brass" aria-hidden="true" />
               </span>
             ))}
           </div>

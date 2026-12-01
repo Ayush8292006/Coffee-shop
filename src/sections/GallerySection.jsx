@@ -24,9 +24,9 @@ export default function GallerySection() {
           const speed = Number(el.getAttribute('data-parallax-speed') || 0);
           gsap.fromTo(
             el,
-            { y: -speed },
+            { y: -speed * 0.7 },
             {
-              y: speed,
+              y: speed * 0.7,
               ease: 'none',
               scrollTrigger: {
                 trigger: sectionRef.current,
@@ -61,11 +61,9 @@ export default function GallerySection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeIdx]);
 
-  // Split into 3 asymmetric masonry columns on desktop
   const col1 = [GALLERY_ITEMS[0], GALLERY_ITEMS[3]];
   const col2 = [GALLERY_ITEMS[1], GALLERY_ITEMS[4]];
   const col3 = [GALLERY_ITEMS[2], GALLERY_ITEMS[5]];
-
   const getIndex = (item) => GALLERY_ITEMS.indexOf(item);
 
   return (
@@ -73,30 +71,30 @@ export default function GallerySection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="editorial-label block">06 — Atmosphere</span>
+            <span className="modern-eyebrow block">06 — Atmosphere</span>
             <SplitHeading
               as="h2"
-              className="editorial-h2 mt-3 text-[clamp(2.4rem,5vw,4.5rem)] text-espresso"
+              className="modern-h2 mt-3 text-[clamp(2.2rem,4.6vw,4rem)] text-espresso"
               lines={[
                 <>
-                  Light, wood &amp; <em className="editorial-italic">porcelain.</em>
+                  Inside the <span className="accent-italic text-brass">coffeehouse.</span>
                 </>,
               ]}
             />
           </div>
-          <p className="max-w-xs text-xs uppercase tracking-[0.18em] text-brass">
-            Select any photograph to inspect
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink/50">
+            Click any photo to view full screen
           </p>
         </div>
 
-        {/* Staggered Asymmetric Grid */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {/* Modern Bento Masonry Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {[col1, col2, col3].map((col, colIdx) => (
             <div
               key={colIdx}
               className={[
-                'flex flex-col gap-6 lg:gap-8',
-                colIdx === 1 ? 'lg:mt-16' : colIdx === 2 ? 'lg:mt-6' : '',
+                'flex flex-col gap-6 lg:gap-7',
+                colIdx === 1 ? 'lg:mt-12' : colIdx === 2 ? 'lg:mt-5' : '',
               ].join(' ')}
             >
               {col.map((item) => {
@@ -112,21 +110,21 @@ export default function GallerySection() {
                       onClick={() => setActiveIdx(idx)}
                       data-cursor="view"
                       aria-label={`Open gallery image: ${item.caption}`}
-                      className="photo-warm-hover block w-full overflow-hidden rounded-[6px] border border-brass/25 bg-roast/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+                      className="relative block w-full overflow-hidden rounded-2xl bg-white p-2 shadow-soft transition-shadow duration-300 hover:shadow-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
                     >
-                      <div className={`${item.aspect} overflow-hidden`}>
+                      <div className={`${item.aspect} overflow-hidden rounded-xl`}>
                         <img
                           src={item.src}
                           alt={item.alt}
                           loading="lazy"
-                          className="photo-warm h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
+                          className="photo-crisp h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
                         />
                       </div>
+                      <div className="flex items-center justify-between px-2.5 pb-1 pt-3 text-xs font-medium text-ink/70">
+                        <span>{item.caption}</span>
+                        <span className="font-semibold text-brass">0{idx + 1}</span>
+                      </div>
                     </button>
-                    <figcaption className="mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ink/60">
-                      <span>{item.caption}</span>
-                      <span className="text-brass">0{idx + 1}</span>
-                    </figcaption>
                   </figure>
                 );
               })}
@@ -135,7 +133,7 @@ export default function GallerySection() {
         </div>
       </div>
 
-      {/* Editorial Lightbox */}
+      {/* Sleek Full-Screen Lightbox */}
       <AnimatePresence>
         {activeIdx !== null && (
           <motion.div
@@ -145,7 +143,7 @@ export default function GallerySection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={() => setActiveIdx(null)}
             className="fixed inset-0 z-[115] flex items-center justify-center bg-espresso/95 p-5 sm:p-10"
           >
@@ -153,24 +151,24 @@ export default function GallerySection() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="relative flex max-h-[90vh] w-full max-w-4xl flex-col"
             >
-              <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-crema/75">
+              <div className="mb-4 flex items-center justify-between text-xs font-medium uppercase tracking-[0.16em] text-white/80">
                 <span>
                   0{activeIdx + 1} / 0{GALLERY_ITEMS.length} — {GALLERY_ITEMS[activeIdx].caption}
                 </span>
                 <button
                   type="button"
                   onClick={() => setActiveIdx(null)}
-                  className="border border-brass/40 px-3 py-1.5 text-[11px] text-crema transition-colors hover:border-brass hover:bg-brass hover:text-espresso"
+                  className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-espresso"
                 >
                   Close ✕
                 </button>
               </div>
 
-              <div className="overflow-hidden rounded-[4px] border border-brass/25 bg-roast/40">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-roast/50">
                 <img
                   src={GALLERY_ITEMS[activeIdx].src}
                   alt={GALLERY_ITEMS[activeIdx].alt}
@@ -178,20 +176,20 @@ export default function GallerySection() {
                 />
               </div>
 
-              <div className="mt-4 flex items-center justify-between">
+              <div className="mt-5 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() =>
                     setActiveIdx((prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length)
                   }
-                  className="editorial-link text-xs uppercase tracking-[0.2em] text-crema/85 hover:text-brass"
+                  className="rounded-full border border-white/20 px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-espresso"
                 >
                   ← Previous
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveIdx((prev) => (prev + 1) % GALLERY_ITEMS.length)}
-                  className="editorial-link text-xs uppercase tracking-[0.2em] text-crema/85 hover:text-brass"
+                  className="rounded-full border border-white/20 px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-espresso"
                 >
                   Next →
                 </button>
