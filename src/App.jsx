@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from './hooks/useLenis';
 import { useReducedMotion } from './hooks/useReducedMotion';
-import Preloader from './components/Preloader';
+import WelcomeScreen from './components/WelcomeScreen';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
@@ -39,7 +39,7 @@ function ScrollToTopOnRoute() {
 
     const timer = setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 280);
+    }, 320);
 
     return () => clearTimeout(timer);
   }, [pathname, hash]);
@@ -49,6 +49,12 @@ function ScrollToTopOnRoute() {
 
 function AnimatedRoutes() {
   const location = useLocation();
+  const isFirstRenderRef = useRef(true);
+  const isFirstLoad = isFirstRenderRef.current;
+
+  useEffect(() => {
+    isFirstRenderRef.current = false;
+  }, [location.pathname]);
 
   return (
     <AnimatePresence mode="wait">
@@ -56,7 +62,7 @@ function AnimatedRoutes() {
         <Route
           path="/"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <HomePage />
             </PageTransition>
           }
@@ -64,7 +70,7 @@ function AnimatedRoutes() {
         <Route
           path="/about"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <AboutPage />
             </PageTransition>
           }
@@ -72,7 +78,7 @@ function AnimatedRoutes() {
         <Route
           path="/menu"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <MenuPage />
             </PageTransition>
           }
@@ -80,7 +86,7 @@ function AnimatedRoutes() {
         <Route
           path="/stories"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <StoriesPage />
             </PageTransition>
           }
@@ -88,7 +94,7 @@ function AnimatedRoutes() {
         <Route
           path="/stories/:slug"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <StoryDetailPage />
             </PageTransition>
           }
@@ -96,7 +102,7 @@ function AnimatedRoutes() {
         <Route
           path="/franchise"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <FranchisePage />
             </PageTransition>
           }
@@ -104,7 +110,7 @@ function AnimatedRoutes() {
         <Route
           path="/contact"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <ContactPage />
             </PageTransition>
           }
@@ -112,7 +118,7 @@ function AnimatedRoutes() {
         <Route
           path="*"
           element={
-            <PageTransition>
+            <PageTransition isFirstLoad={isFirstLoad}>
               <HomePage />
             </PageTransition>
           }
@@ -129,7 +135,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="film-grain" aria-hidden="true" />
-      <Preloader />
+      <WelcomeScreen />
       <CustomCursor />
       <ScrollToTopOnRoute />
       <Header />

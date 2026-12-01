@@ -21,7 +21,7 @@ export default function HeroSection() {
     const ctx = gsap.context(() => {
       mm.add('(min-width: 1024px)', () => {
         gsap.to(archImgRef.current, {
-          yPercent: 12,
+          yPercent: 10,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -32,7 +32,7 @@ export default function HeroSection() {
         });
 
         gsap.to(insetImgRef.current, {
-          yPercent: -14,
+          yPercent: -10,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -49,10 +49,11 @@ export default function HeroSection() {
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
-          stagger: 0.1,
-          delay: 0.35,
+          duration: 0.85,
+          stagger: 0.09,
+          delay: 0.15,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
         }
       );
     }, sectionRef);
@@ -63,7 +64,12 @@ export default function HeroSection() {
     };
   }, [prefersReduced]);
 
-  const marqueeLoop = [...HERO_CONTENT.marqueeItems, ...HERO_CONTENT.marqueeItems];
+  const marqueeLoop = [
+    ...HERO_CONTENT.marqueeItems,
+    ...HERO_CONTENT.marqueeItems,
+    ...HERO_CONTENT.marqueeItems,
+    ...HERO_CONTENT.marqueeItems,
+  ];
 
   return (
     <section
@@ -71,19 +77,19 @@ export default function HeroSection() {
       className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-crema pt-24 lg:pt-28"
     >
       {/* Main Split Editorial Composition */}
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-12 px-5 pb-12 pt-4 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-16">
+      <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-12 px-5 pb-12 pt-4 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pb-16">
         {/* Left Editorial Column */}
-        <div className="relative z-10 lg:col-span-7 xl:col-span-7">
-          <div className="flex items-center gap-3" data-hero-fade>
-            <span className="inline-block h-[1px] w-8 bg-brass" aria-hidden="true" />
+        <div className="relative z-10 lg:col-span-7">
+          <div className="flex items-center gap-3.5" data-hero-fade>
+            <span className="inline-block h-[1px] w-9 bg-brass" aria-hidden="true" />
             <span className="editorial-label">{HERO_CONTENT.label}</span>
           </div>
 
           <SplitHeading
             as="h1"
             immediate
-            delay={0.14}
-            className="editorial-display mt-6 text-[clamp(3rem,7.2vw,6.8rem)] text-espresso"
+            delay={0.08}
+            className="editorial-display mt-6 text-[clamp(2.85rem,6.1vw,5.75rem)] text-espresso"
             lines={[
               'Coffee crafted',
               <>
@@ -95,7 +101,7 @@ export default function HeroSection() {
 
           <p
             data-hero-fade
-            className="mt-7 max-w-lg text-base leading-relaxed text-ink/80 sm:text-lg"
+            className="mt-7 max-w-lg text-[15.5px] leading-[1.7] text-ink/80 sm:text-lg"
           >
             {HERO_CONTENT.subtext}
           </p>
@@ -110,35 +116,35 @@ export default function HeroSection() {
 
             <Link
               to={HERO_CONTENT.secondaryCta.to}
-              className="editorial-link py-1 text-xs font-medium uppercase tracking-[0.18em] text-espresso transition-colors hover:text-berry"
+              className="editorial-link py-1 text-xs font-semibold uppercase tracking-[0.18em] text-espresso transition-colors hover:text-berry"
             >
               <span>{HERO_CONTENT.secondaryCta.label}</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
 
-          {/* Subtle editorial metadata strip */}
+          {/* Refined editorial heritage bar */}
           <div
             data-hero-fade
-            className="mt-12 hidden items-center gap-8 border-t border-brass/30 pt-6 text-xs text-ink/65 sm:flex"
+            className="mt-12 hidden items-center gap-9 border-t border-brass/35 pt-7 text-xs text-ink/70 sm:flex"
           >
             <div>
-              <span className="block font-serif text-lg text-espresso">100%</span>
-              <span className="uppercase tracking-[0.16em] text-[10px] text-brass">
+              <span className="block font-serif text-xl text-espresso">100%</span>
+              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-brass">
                 Highland Arabica
               </span>
             </div>
-            <div className="h-7 w-[1px] bg-brass/30" aria-hidden="true" />
+            <div className="h-8 w-[1px] bg-brass/30" aria-hidden="true" />
             <div>
-              <span className="block font-serif text-lg text-espresso">UNESCO 2011</span>
-              <span className="uppercase tracking-[0.16em] text-[10px] text-brass">
+              <span className="block font-serif text-xl text-espresso">UNESCO 2011</span>
+              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-brass">
                 Viennese Heritage
               </span>
             </div>
-            <div className="h-7 w-[1px] bg-brass/30" aria-hidden="true" />
+            <div className="h-8 w-[1px] bg-brass/30" aria-hidden="true" />
             <div>
-              <span className="block font-serif text-lg text-espresso">Neusiedl am See</span>
-              <span className="uppercase tracking-[0.16em] text-[10px] text-brass">
+              <span className="block font-serif text-xl text-espresso">Neusiedl am See</span>
+              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-brass">
                 In-House Roastery
               </span>
             </div>
@@ -146,12 +152,18 @@ export default function HeroSection() {
         </div>
 
         {/* Right Arch Visual + Overlapping Inset */}
-        <div className="relative lg:col-span-5 xl:col-span-5">
+        <div className="relative lg:col-span-5">
           <div className="relative mx-auto max-w-[460px] lg:ml-auto lg:mr-0 lg:max-w-none">
+            {/* Outer subtle architectural arch outline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-2.5 hidden rounded-t-[999px] rounded-b-[6px] border border-brass/25 sm:block"
+            />
+
             {/* Tall Arch Frame */}
             <div
               data-cursor="view"
-              className="photo-warm-hover relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[4px] border border-brass/30 bg-roast/10 sm:aspect-[3/4]"
+              className="photo-warm-hover relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[4px] border border-brass/35 bg-roast/10 shadow-editorial sm:aspect-[3/4]"
             >
               <img
                 ref={archImgRef}
@@ -159,7 +171,7 @@ export default function HeroSection() {
                 alt={HERO_CONTENT.primaryImage.alt}
                 loading="eager"
                 decoding="sync"
-                className="photo-warm h-[114%] w-full -translate-y-[6%] object-cover will-change-transform"
+                className="photo-warm h-[112%] w-full -translate-y-[5%] object-cover will-change-transform"
               />
             </div>
 
@@ -167,7 +179,7 @@ export default function HeroSection() {
             <div
               ref={insetImgRef}
               data-cursor="view"
-              className="photo-warm-hover absolute -bottom-6 -left-3 z-20 w-[44%] max-w-[205px] overflow-hidden rounded-[6px] border-2 border-crema bg-espresso shadow-[0_18px_45px_rgba(30,20,15,0.2)] sm:-bottom-8 sm:-left-10"
+              className="photo-warm-hover absolute -bottom-6 -left-3 z-20 w-[44%] max-w-[205px] overflow-hidden rounded-[6px] border-2 border-crema bg-espresso shadow-editorial sm:-bottom-8 sm:-left-10"
             >
               <div className="aspect-[4/5] overflow-hidden">
                 <img
@@ -177,7 +189,7 @@ export default function HeroSection() {
                   className="photo-warm h-full w-full object-cover"
                 />
               </div>
-              <div className="bg-espresso px-3 py-2 text-[10px] uppercase tracking-[0.18em] text-crema/90">
+              <div className="bg-espresso px-3.5 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-crema">
                 Fresh Extraction
               </div>
             </div>
@@ -185,7 +197,7 @@ export default function HeroSection() {
             {/* Editorial Plate Number */}
             <div
               aria-hidden="true"
-              className="absolute -right-2 top-8 hidden rotate-90 origin-right text-[10px] uppercase tracking-[0.24em] text-brass lg:block"
+              className="absolute -right-5 top-10 hidden rotate-90 origin-right text-[10px] font-semibold uppercase tracking-[0.24em] text-brass lg:block"
             >
               Plate 01 · Vienna
             </div>
@@ -194,13 +206,13 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom Infinite Marquee Strip */}
-      <div className="mt-8 border-y border-brass/30 bg-milk py-4">
+      <div className="mt-10 border-y border-brass/30 bg-milk py-4">
         <div className="overflow-hidden">
           <div className="marquee-track">
             {marqueeLoop.map((item, index) => (
               <span
                 key={`${item}-${index}`}
-                className="flex items-center whitespace-nowrap font-serif text-sm tracking-[0.04em] text-espresso/85 sm:text-base"
+                className="flex items-center whitespace-nowrap font-serif text-[15px] tracking-[0.03em] text-espresso/85 sm:text-base"
               >
                 <span className="px-6 sm:px-8">{item}</span>
                 <span className="text-brass" aria-hidden="true">

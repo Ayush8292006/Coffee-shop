@@ -13,8 +13,8 @@ export default {
         ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
       },
       fontFamily: {
-        serif: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"Inter Tight"', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       borderRadius: {
         editorial: '4px',
@@ -22,6 +22,11 @@ export default {
       },
       letterSpacing: {
         label: '0.2em',
+      },
+      boxShadow: {
+        editorial: '0 16px 40px -12px rgba(30, 20, 15, 0.08)',
+        card: '0 8px 24px -8px rgba(30, 20, 15, 0.06)',
+        header: '0 10px 30px -14px rgba(30, 20, 15, 0.12)',
       },
       transitionTimingFunction: {
         editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',

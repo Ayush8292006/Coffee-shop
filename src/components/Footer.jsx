@@ -83,9 +83,25 @@ export default function Footer() {
         </div>
 
         {/* Legal strip */}
-        <div className="flex flex-col gap-3 border-t border-brass/20 py-6 text-xs text-crema/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-brass/20 py-6 text-xs text-crema/60 sm:flex-row sm:items-center sm:justify-between">
           <p>{SITE_INFO.legalLine}</p>
-          <p>© {new Date().getFullYear()} {SITE_INFO.brandName} India. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() => {
+                try {
+                  window.sessionStorage.removeItem('csc_india_welcome_seen_v2');
+                } catch {
+                  // ignore
+                }
+                window.location.href = '/';
+              }}
+              className="text-[11px] uppercase tracking-[0.18em] text-brass/80 transition-colors hover:text-crema"
+            >
+              Replay Welcome
+            </button>
+            <p>© {new Date().getFullYear()} {SITE_INFO.brandName} India. All rights reserved.</p>
+          </div>
         </div>
       </div>
 

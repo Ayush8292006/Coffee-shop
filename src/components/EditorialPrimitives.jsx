@@ -7,8 +7,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Line-by-line mask reveal heading (SplitText-style).
- * Pass `lines` as an array of strings or JSX nodes, one per visual line.
+ * Refined, reliable line-by-line mask reveal heading.
+ * Uses gentle vertical lift + mask clip with guaranteed trigger reliability.
  */
 export function SplitHeading({
   as: Tag = 'h2',
@@ -27,28 +27,31 @@ export function SplitHeading({
       const innerLines = containerRef.current?.querySelectorAll('[data-split-line]');
       if (!innerLines?.length) return;
 
-      const animConfig = {
-        yPercent: 0,
+      const tweenVars = {
+        y: 0,
         opacity: 1,
-        duration: 1.05,
-        stagger: 0.11,
+        duration: 0.9,
+        stagger: 0.1,
         ease: 'power3.out',
         delay: immediate ? delay : 0,
+        clearProps: 'transform,opacity',
       };
 
-      gsap.set(innerLines, { yPercent: 108, opacity: 0 });
-
       if (immediate) {
-        gsap.to(innerLines, animConfig);
+        gsap.fromTo(innerLines, { y: 36, opacity: 0 }, tweenVars);
       } else {
-        gsap.to(innerLines, {
-          ...animConfig,
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 92%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          innerLines,
+          { y: 32, opacity: 0 },
+          {
+            ...tweenVars,
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top 94%',
+              once: true,
+            },
+          }
+        );
       }
     }, containerRef);
 
@@ -58,7 +61,7 @@ export function SplitHeading({
   return (
     <Tag ref={containerRef} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.08em]">
+        <span key={i} className="block overflow-hidden pb-[0.16em] -mb-[0.1em]">
           <span data-split-line className="block will-change-transform">
             {line}
             {i < lines.length - 1 ? ' ' : ''}
@@ -70,7 +73,7 @@ export function SplitHeading({
 }
 
 /**
- * Clip-path reveal (inset 100% -> 0%) + subtle scale 1.15 -> 1 on scroll.
+ * Subtle editorial reveal (clip-path inset 100% -> 0% + gentle scale 1.1 -> 1).
  */
 export function ClipRevealImage({
   src,
@@ -89,27 +92,32 @@ export function ClipRevealImage({
     if (prefersReduced) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.set(wrapRef.current, { clipPath: 'inset(100% 0% 0% 0%)' });
-      gsap.set(imgRef.current, { scale: 1.15 });
-
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapRef.current,
-          start: 'top 86%',
+          start: 'top 92%',
           once: true,
         },
       });
 
-      tl.to(wrapRef.current, {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 1.15,
-        ease: 'expo.out',
-      }).to(
+      tl.fromTo(
+        wrapRef.current,
+        { clipPath: 'inset(14% 0% 0% 0%)', opacity: 0.2 },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          opacity: 1,
+          duration: 1.0,
+          ease: 'expo.out',
+          clearProps: 'clipPath,opacity',
+        }
+      ).fromTo(
         imgRef.current,
+        { scale: 1.1 },
         {
           scale: 1,
-          duration: 1.35,
+          duration: 1.2,
           ease: 'power3.out',
+          clearProps: 'transform',
         },
         0
       );
@@ -123,7 +131,7 @@ export function ClipRevealImage({
       ref={wrapRef}
       onClick={onClick}
       data-cursor={cursorView ? 'view' : undefined}
-      className={['photo-warm-hover overflow-hidden bg-roast/15', className].join(' ')}
+      className={['photo-warm-hover overflow-hidden bg-roast/10 shadow-card', className].join(' ')}
     >
       <img
         ref={imgRef}
@@ -138,15 +146,15 @@ export function ClipRevealImage({
 }
 
 /**
- * Magnetic editorial CTA button (desktop only; subtle pull toward cursor).
+ * Subtle magnetic CTA button (desktop only; crisp editorial press & hover transition).
  */
 export function MagneticButton({
   to,
   href,
   onClick,
   type = 'button',
-  variant = 'espresso', // 'espresso' | 'crema' | 'outline' | 'brass'
-  size = 'md', // 'sm' | 'md' | 'lg'
+  variant = 'espresso',
+  size = 'md',
   className = '',
   children,
   disabled = false,
@@ -167,8 +175,8 @@ export function MagneticButton({
       const relX = e.clientX - rect.left - rect.width / 2;
       const relY = e.clientY - rect.top - rect.height / 2;
       gsap.to(el, {
-        x: relX * 0.22,
-        y: relY * 0.26,
+        x: relX * 0.16,
+        y: relY * 0.2,
         duration: 0.4,
         ease: 'power3.out',
       });
@@ -178,7 +186,7 @@ export function MagneticButton({
       gsap.to(el, {
         x: 0,
         y: 0,
-        duration: 0.65,
+        duration: 0.6,
         ease: 'power3.out',
       });
     };
@@ -192,21 +200,21 @@ export function MagneticButton({
   }, [prefersReduced, disabled]);
 
   const variants = {
-    espresso: 'bg-espresso text-crema border border-espresso hover:bg-berry hover:border-berry',
-    crema: 'bg-crema text-espresso border border-crema hover:bg-brass hover:border-brass hover:text-espresso',
+    espresso: 'bg-espresso text-crema border border-espresso hover:bg-berry hover:border-berry shadow-sm',
+    crema: 'bg-crema text-espresso border border-crema hover:bg-brass hover:border-brass hover:text-espresso shadow-sm',
     outline: 'bg-transparent text-espresso border border-espresso/40 hover:border-espresso hover:bg-espresso hover:text-crema',
-    outlineLight: 'bg-transparent text-crema border border-crema/40 hover:border-brass hover:bg-brass hover:text-espresso',
+    outlineLight: 'bg-transparent text-crema border border-crema/45 hover:border-brass hover:bg-brass hover:text-espresso',
     brass: 'bg-brass text-espresso border border-brass hover:bg-crema hover:border-crema',
   };
 
   const sizes = {
-    sm: 'px-5 py-2.5 text-[11px] tracking-[0.18em]',
-    md: 'px-7 py-3.5 text-xs tracking-[0.18em]',
-    lg: 'px-8 py-4 text-xs tracking-[0.2em]',
+    sm: 'px-5 py-2.5 text-[11px] tracking-[0.16em]',
+    md: 'px-7 py-3.5 text-[11.5px] tracking-[0.16em]',
+    lg: 'px-8 py-4 text-xs tracking-[0.18em]',
   };
 
   const baseClasses = [
-    'inline-flex items-center justify-center gap-2.5 rounded-[4px] font-sans font-medium uppercase transition-colors duration-300 ease-editorial will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-crema disabled:opacity-50',
+    'inline-flex items-center justify-center gap-2.5 rounded-[4px] font-sans font-semibold uppercase transition-colors duration-300 ease-editorial will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-crema disabled:opacity-50',
     variants[variant] || variants.espresso,
     sizes[size] || sizes.md,
     className,

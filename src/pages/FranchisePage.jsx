@@ -158,8 +158,8 @@ export default function FranchisePage() {
               <p key={i}>{p}</p>
             ))}
             <div className="brass-rule pt-0" />
-            <p className="font-serif text-xl italic text-roast">
-              “A franchise only succeeds when the operator’s balance sheet is as healthy as the espresso crema.”
+            <p className="font-serif text-xl italic leading-relaxed text-roast">
+              “The economic success of our franchise partners matters just as much to us as the satisfaction of our guests.”
             </p>
           </div>
         </div>

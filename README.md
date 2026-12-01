@@ -4,6 +4,7 @@ A multi-page React (Vite) prototype designed in a **"Vienna Coffeehouse meets Mo
 
 ## Tech Stack
 - **React 18 + Vite 6 + React Router 6** (`Home`, `About`, `Menu`, `Stories`, `Story Detail`, `Franchise`, `Contact`)
+- **Typography**: `Playfair Display` (editorial serif headings) paired with `Plus Jakarta Sans` (modern UI & body copy)
 - **Tailwind CSS** + CSS custom properties (`--espresso`, `--roast`, `--crema`, `--milk`, `--brass`, `--berry`, `--ink`)
 - **GSAP + ScrollTrigger** (split-line heading masks, clip-path image reveals, scrubbed word-fill statement, desktop horizontal scroll, animated counters, hero & gallery parallax, magnetic buttons)
 - **Lenis** smooth scrolling (automatically disabled when `prefers-reduced-motion: reduce` is enabled)
@@ -13,7 +14,7 @@ A multi-page React (Vite) prototype designed in a **"Vienna Coffeehouse meets Mo
 ```text
 public/images/         # Locally stored brand photos & WebP photography (zero hotlinks)
 src/
-  components/          # Preloader, Header, MobileMenu, CustomCursor, Footer, PageTransition, EditorialPrimitives
+  components/          # WelcomeScreen, Header, MobileMenu, CustomCursor, Footer, PageTransition, EditorialPrimitives
   data/content.js      # Single source of truth for all copy, brand constants, menu & stories
   hooks/               # useLenis, useReducedMotion, usePageMeta
   pages/               # HomePage, AboutPage, MenuPage, StoriesPage, StoryDetailPage, FranchisePage, ContactPage

@@ -64,8 +64,6 @@ export const HERO_CONTENT = {
     'Viennese delicacies',
     'Organic lemonades',
     'Natural teas',
-    'Home in Vienna',
-    'Your daily ME moment',
   ],
 };
 
@@ -75,7 +73,7 @@ export const ABOUT_STATEMENT_CONTENT = {
     'Amidst the hustle and bustle of city life, a visit to our Coffeeshop offers relaxation and inspiration at the same time — a setting where you become the main character.',
   highlightWord: 'you',
   caption:
-    'Two decades of Viennese coffeehouse warmth, poured slowly into every neighborhood we enter.',
+    'Two decades of Viennese coffeehouse warmth — handcrafted recipes made with organic, natural ingredients sourced from the local region.',
   image: {
     src: '/images/coffeeshop-company-about-1-1536x960.jpg',
     alt: 'Warm interior ambiance of a Coffeeshop Company coffeehouse',
@@ -85,72 +83,72 @@ export const ABOUT_STATEMENT_CONTENT = {
 export const WHY_US_PANELS = [
   {
     number: '01',
-    tag: 'Philosophy',
+    tag: 'Our Idea',
     title: 'Our Ideas',
     description:
-      'We offer every guest a unique ME-moment in the midst of the hustle and bustle of city life — an unhurried table, an honest cup, and space to breathe.',
+      'We offer every guest a unique ME-moment in the midst of the hustle and bustle of city life.',
     image: '/images/our-idea.jpg',
     alt: 'Guests enjoying their daily ME moment over freshly brewed coffee',
-    link: { label: 'Read our philosophy', to: '/about' },
+    link: { label: 'Read our idea', to: '/about' },
   },
   {
     number: '02',
-    tag: 'Heritage',
+    tag: 'Vienna Heritage',
     title: 'Home in Vienna',
-    description: `Represented worldwide with approximately ${BRAND_STATS_CONFIG.SHOPS_COUNT} shops across ${BRAND_STATS_CONFIG.COUNTRIES_COUNT} countries, carrying the spirit of Vienna's coffeehouses wherever we pour.`,
+    description: `Represented worldwide with approximately ${BRAND_STATS_CONFIG.SHOPS_COUNT} shops across ${BRAND_STATS_CONFIG.COUNTRIES_COUNT} countries.`,
     image: '/images/unsplash-vienna-cafe.webp',
     alt: 'Classic Viennese coffeehouse interior with warm wood and light',
     link: { label: 'Explore Vienna roots', to: '/about#vienna' },
   },
   {
     number: '03',
-    tag: 'Partnership',
+    tag: 'All Under One Roof',
     title: 'A Franchise Partner',
     description:
-      'The only brand where every franchise partner receives products, services, knowledge and technologies "under one roof" — backed by decades of hospitality leadership.',
+      'The only brand where every franchise partner receives products, services, knowledge and technologies "under one roof."',
     image: '/images/franchise-partner.jpg',
     alt: 'Coffeeshop Company franchise partner store and counter',
-    link: { label: 'Franchise model', to: '/franchise' },
+    link: { label: 'Franchise opportunity', to: '/franchise' },
   },
 ];
 
 export const PRODUCTS_SHOWCASE = {
-  label: '03 — Craft & Menu',
+  label: '02 — Products',
   heading: 'What we pour',
   headingItalic: '& bake',
   subcopy:
-    'From single-cup highland Arabica extractions to warm oven-baked Viennese pastries — every recipe is conceived in-house.',
+    'Handcrafted recipes developed in-house — from classic and modern coffee creations to traditional Viennese delicacies.',
   tiles: [
     {
       title: 'Hot & Cold Drinks',
-      subtitle: 'Poured to order',
+      subtitle: 'Handcrafted Beverages',
       image: '/images/shakes.jpg',
       alt: 'Handcrafted specialty coffees, shakes, and cold beverages',
-      items: ['Signature coffee creations', 'Natural loose-leaf teas', 'Refreshing organic lemonades'],
+      items: ['Coffee creations', 'Natural teas', 'Organic lemonades'],
       to: '/menu?category=hot-coffee',
     },
     {
       title: 'Sweets & Snacks',
-      subtitle: 'Baked & curated',
+      subtitle: 'Viennese Bakery & Counter',
       image: '/images/snacks.jpg',
       alt: 'Fresh Viennese delicacies, muffins, and savory snacks',
-      items: ['Traditional Viennese delicacies', 'Artisan muffins & cakes', 'International food trends'],
+      items: ['Viennese delicacies', 'Muffins', 'International food trends'],
       to: '/menu?category=sweets-snacks',
     },
   ],
 };
 
 export const WORLDWIDE_NETWORK = {
-  label: '04 — Our Worldwide Network',
+  label: 'Our Worldwide Network',
   heading: 'Rooted in Vienna, poured across borders.',
   stats: [
     { value: BRAND_STATS_CONFIG.CONTINENTS_COUNT, suffix: '', label: 'Continents' },
     { value: BRAND_STATS_CONFIG.COUNTRIES_COUNT, suffix: '', label: 'Countries' },
-    { value: BRAND_STATS_CONFIG.SHOPS_COUNT, suffix: '+', label: 'Shops' },
-    { value: BRAND_STATS_CONFIG.EMPLOYEES_COUNT, suffix: '+', label: 'Employees' },
+    { value: BRAND_STATS_CONFIG.SHOPS_COUNT, suffix: '', label: 'Shops' },
+    { value: BRAND_STATS_CONFIG.EMPLOYEES_COUNT, suffix: '', label: 'Employees' },
   ],
   copy:
-    'As a globally recognized franchise, our passion for quality spans the entire value chain — from ethically sourcing beans at farm level to the perfect brew in every cup. Cutting-edge brewing technology works hand in hand with professionally trained baristas so every guest experiences the same unhurried standard.',
+    'As a globally recognized franchise, our passion for quality spans the entire value chain — from ethically sourcing beans at farm level to the perfect brew in every cup. Cutting-edge technology works alongside professionally trained baristas so every guest experiences our Viennese standard.',
   image: {
     src: '/images/coffeeshop-company-woman-plants.jpg',
     alt: 'Guest relaxing inside a greenery-filled Coffeeshop Company lounge',

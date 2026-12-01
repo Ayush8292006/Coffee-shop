@@ -11,7 +11,7 @@
   --berry: #7A2E2A;
   --ink: #2A211C;
 
-  /* RGB triplets enabling Tailwind opacity modifiers (e.g. bg-espresso/95, border-brass/30) */
+  /* RGB triplets enabling Tailwind alpha utilities (e.g. bg-espresso/95, border-brass/30) */
   --espresso-rgb: 30 20 15;
   --roast-rgb: 59 36 24;
   --crema-rgb: 243 235 221;
@@ -21,30 +21,29 @@
   --ink-rgb: 42 33 28;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-height: 82px;
+  --header-height: 80px;
 }
 
 @layer base {
   html {
     background-color: var(--crema);
     color: var(--ink);
-    font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     background-color: var(--crema);
     color: var(--ink);
     overflow-x: clip;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   h1, h2, h3, h4, .font-editorial {
-    font-family: 'Fraunces', Georgia, serif;
-    font-optical-sizing: auto;
+    font-family: 'Playfair Display', Georgia, serif;
   }
 
-  /* Custom subtle scrollbar */
   ::-webkit-scrollbar {
     width: 7px;
   }
@@ -52,8 +51,8 @@
     background: var(--crema);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(59, 36, 24, 0.35);
-    border-radius: 3px;
+    background: rgba(59, 36, 24, 0.32);
+    border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--brass);
@@ -62,70 +61,66 @@
 
 /* Editorial typography utilities */
 .editorial-label {
-  font-family: 'Inter Tight', system-ui, sans-serif;
-  font-size: 0.72rem;
-  line-height: 1.2;
-  letter-spacing: 0.2em;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--brass);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .editorial-display {
-  font-family: 'Fraunces', Georgia, serif;
-  font-optical-sizing: auto;
-  font-variation-settings: 'opsz' 144, 'SOFT' 50;
-  font-weight: 300;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-}
-
-.editorial-h2 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-optical-sizing: auto;
-  font-variation-settings: 'opsz' 96, 'SOFT' 45;
-  font-weight: 300;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.02em;
 }
 
-.editorial-italic {
-  font-style: italic;
-  font-weight: 300;
-  font-variation-settings: 'opsz' 144, 'SOFT' 80;
+.editorial-h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
 }
 
-/* Logo tinting: white transparent PNG tinted precisely to --espresso (#1E140F) on light backgrounds */
+.editorial-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Logo tinting: white transparent PNG tinted cleanly to --espresso (#1E140F) on light backgrounds */
 .logo-espresso {
   filter: brightness(0) saturate(100%) invert(8%) sepia(24%) saturate(1100%) hue-rotate(335deg) brightness(95%) contrast(96%);
 }
 
 /* Warm Vienna editorial photography grade */
 .photo-warm {
-  filter: sepia(0.11) contrast(1.03) saturate(0.95) brightness(0.98);
-  transition: filter 0.6s var(--ease-editorial);
+  filter: sepia(0.08) contrast(1.03) saturate(0.96) brightness(0.99);
+  transition: filter 0.6s var(--ease-editorial), transform 0.8s var(--ease-editorial);
 }
 
 .photo-warm-hover:hover .photo-warm {
-  filter: sepia(0.06) contrast(1.05) saturate(1.02) brightness(1);
+  filter: sepia(0.03) contrast(1.05) saturate(1.02) brightness(1.01);
 }
 
 /* Warm greyscale map styling */
 .map-warm {
-  filter: grayscale(0.82) sepia(0.28) contrast(0.95) brightness(0.96);
+  filter: grayscale(0.75) sepia(0.24) contrast(0.96) brightness(0.97);
   transition: filter 0.5s var(--ease-editorial);
 }
 .map-warm:hover {
-  filter: grayscale(0.45) sepia(0.18) contrast(1) brightness(0.99);
+  filter: grayscale(0.35) sepia(0.14) contrast(1.01) brightness(1);
 }
 
-/* Subtle film grain overlay (5% opacity) */
+/* Subtle tactile paper film grain overlay (4.2% opacity) */
 .film-grain {
   position: fixed;
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.048;
+  opacity: 0.042;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
@@ -143,7 +138,7 @@
   content: '';
   position: absolute;
   left: 0;
-  bottom: -3px;
+  bottom: -4px;
   width: 100%;
   height: 1px;
   background-color: currentColor;
@@ -163,11 +158,6 @@
   background-color: rgba(176, 138, 79, 0.35);
 }
 
-.brass-rule-dark {
-  height: 1px;
-  background-color: rgba(176, 138, 79, 0.28);
-}
-
 /* Slow infinite editorial marquee */
 @keyframes marqueeScroll {
   0% {
@@ -181,7 +171,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 34s linear infinite;
+  animation: marqueeScroll 36s linear infinite;
 }
 
 .marquee-track:hover {
@@ -190,15 +180,14 @@
 
 /* Story drop cap */
 .drop-cap::first-letter {
-  font-family: 'Fraunces', Georgia, serif;
-  font-optical-sizing: auto;
+  font-family: 'Playfair Display', Georgia, serif;
   float: left;
-  font-size: 4.4rem;
-  line-height: 0.82;
-  padding-right: 0.65rem;
-  padding-top: 0.25rem;
+  font-size: 4.5rem;
+  line-height: 0.8;
+  padding-right: 0.7rem;
+  padding-top: 0.22rem;
   color: var(--espresso);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 /* Dotted menu leader */
@@ -207,13 +196,6 @@
   border-bottom: 1px dotted rgba(42, 33, 28, 0.32);
   margin: 0 0.85rem;
   transform: translateY(-5px);
-}
-
-/* Desktop custom cursor hides default cursor softly on pointer-fine devices when active */
-@media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor {
-    cursor: auto;
-  }
 }
 
 /* Respect prefers-reduced-motion */

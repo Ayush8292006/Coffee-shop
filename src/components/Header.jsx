@@ -35,11 +35,11 @@ export default function Header() {
 
         setScrolled(y > 36);
 
-        if (y < 90 || menuOpen) {
+        if (y < 140 || menuOpen) {
           setHidden(false);
-        } else if (delta > 8) {
+        } else if (delta > 12) {
           setHidden(true);
-        } else if (delta < -6) {
+        } else if (delta < -8) {
           setHidden(false);
         }
 
@@ -59,13 +59,13 @@ export default function Header() {
           'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-editorial',
           hidden ? '-translate-y-full' : 'translate-y-0',
           scrolled
-            ? 'border-b border-brass/30 bg-crema text-ink'
+            ? 'border-b border-brass/30 bg-crema text-ink shadow-header'
             : useLightText
-              ? 'border-b border-transparent bg-transparent text-crema'
+              ? 'border-b border-crema/10 bg-transparent text-crema'
               : 'border-b border-transparent bg-transparent text-ink',
         ].join(' ')}
       >
-        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[84px] lg:px-12">
+        <div className="mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[82px] lg:px-12">
           <Link
             to="/"
             aria-label="Coffeeshop Company India — Home"
@@ -92,7 +92,7 @@ export default function Header() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   [
-                    'relative py-1 text-[13px] tracking-[0.06em] transition-colors duration-300',
+                    'relative py-1.5 text-[12.5px] font-medium tracking-[0.06em] transition-colors duration-300',
                     useLightText
                       ? isActive
                         ? 'text-crema'
@@ -108,7 +108,7 @@ export default function Header() {
                     <span>{item.label}</span>
                     <span
                       className={[
-                        'absolute inset-x-0 -bottom-0.5 h-[1px] bg-brass transition-transform duration-300 origin-left',
+                        'absolute inset-x-0 bottom-0 h-[1.5px] bg-brass transition-transform duration-300 origin-left',
                         isActive ? 'scale-x-100' : 'scale-x-0',
                       ].join(' ')}
                     />
@@ -152,9 +152,7 @@ export default function Header() {
                   'block h-[1.5px] transition-all duration-300',
                   menuOpen
                     ? 'w-6 -translate-y-[3.75px] -rotate-45 bg-crema'
-                    : useLightText
-                      ? 'w-4 bg-brass'
-                      : 'w-4 bg-brass',
+                    : 'w-4 bg-brass',
                 ].join(' ')}
               />
             </div>
